@@ -17,7 +17,7 @@ On The Island, HSF reported **41.9 real FPS and 83.8 shown FPS** on average acro
 
 ## Reading the overlay
 
-![ARK on The Island with the two players looking out from a cabin and the HSF mini overlay visible in the upper left](split-screen-hsf.jpg)
+[![ARK on The Island with the two players looking out from a cabin and the HSF mini overlay visible in the upper left](split-screen-hsf.jpg)](split-screen-hsf.jpg)
 
 The top-left counter shows **FG** for displayed frames and **BASE** for source frames. In [a second capture at the green obelisk](the-island-split-screen.jpg), it reads **80 FG** and **40 BASE**. Open the full-size images to inspect each player's hotbar. Both images came from later test sessions with automatic P2 joining. The graphs use the earlier log below.
 

@@ -16,7 +16,7 @@ Version **0.2.0** is a development build. There is no published installer releas
 
 ## What should I see?
 
-![ARK Survival Evolved on PC with two hotbars and two camera views at the green obelisk](the-island-split-screen.jpg)
+[![ARK Survival Evolved on PC with two hotbars and two camera views at the green obelisk](the-island-split-screen.jpg)](the-island-split-screen.jpg)
 
 The host starts on the right, P2 on the left. Each has a separate hotbar. The screenshot used a test build that joined P2 automatically. The regular build needs the controller button press.
 

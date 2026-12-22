@@ -1,5 +1,5 @@
 :root {
-  color-scheme: dark;
+  color-scheme: only dark;
   --ink: #0c151e;
   --panel: #13222e;
   --line: #2a3c49;
@@ -50,8 +50,8 @@ header { border-bottom: 1px solid var(--line); }
 .hero h1 { font-size: clamp(2.45rem, 4vw, 3.65rem); line-height: 1.06; margin: .32em 0; letter-spacing: -.05em; }
 .intro { font-size: 1.17rem; line-height: 1.55; max-width: 39em; }
 .actions { margin-top: 1.65rem; font-size: .96rem; font-weight: 600; }
-.button { border-radius: 6px; background: var(--mint); color: var(--ink); padding: .76rem 1.15rem; font-weight: 720; }
-.button:hover { background: white; color: var(--ink); }
+.button { border-radius: 6px; border: 1px solid var(--mint); background: #0c584e; color: white; padding: .76rem 1.15rem; font-weight: 720; }
+.button:hover { background: #146b5d; border-color: white; }
 .button span { padding-left: .5em; }
 .version { font-size: .88rem; margin-bottom: 0; }
 .version a, footer a { color: inherit; }
@@ -104,7 +104,7 @@ footer { border-top: 1px solid var(--line); padding: 1.5rem 0 2rem; }
 footer p { margin: 0 0 .6rem; }
 footer nav a { color: var(--mint); }
 @media (max-width: 60rem) {
-  .hero { grid-template-columns: auto; gap: 2rem; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .hero h1 { font-size: clamp(2.5rem, 7vw, 3.6rem); }
   .reader { display: flex; flex-direction: column-reverse; gap: 2rem; margin: 2.3rem 0; }
   .side { position: static; width: 100%; }
