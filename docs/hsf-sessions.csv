@@ -1,0 +1,11 @@
+scene,elapsed_s,real_fps,shown_fps,generating,skipped
+Cabin,1.324,51.0,101.9,yes,0
+Cabin,11.443,47.2,94.4,yes,0
+Cabin,21.567,39.6,79.1,yes,0
+Cabin,31.651,39.8,79.7,yes,0
+Cabin,41.811,40.3,80.6,yes,0
+Green obelisk,4.824,0.5,0.9,yes,42
+Green obelisk,14.953,40.8,81.6,yes,0
+Green obelisk,25.087,39.3,78.6,yes,0
+Green obelisk,35.168,39.3,78.6,yes,0
+Green obelisk,45.270,39.0,77.9,yes,0

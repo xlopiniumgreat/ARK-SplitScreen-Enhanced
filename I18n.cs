@@ -1,20 +1,104 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Text;
 using System.Text.RegularExpressions;
 
 namespace ArkSetup
 {
     internal static class I18n
     {
-        public static bool English = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName != "ru";
+        public static readonly string[] Codes = { "en", "ru", "ja", "zh-Hans", "ko", "es", "pt-BR" };
+        public static readonly string[] Names = { "English", "Русский", "日本語", "简体中文", "한국어", "Español", "Português (Brasil)" };
+        private static string code = Normalize(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName) ?? "en";
+        public static string Code
+        {
+            get { return code; }
+            set
+            {
+                string selected = Normalize(value);
+                if (selected == null) throw new ArgumentException("--lang en | ru | ja | zh-Hans | ko | es | pt-BR");
+                code = selected;
+            }
+        }
+
+        private static string Normalize(string language)
+        {
+            switch ((language ?? "").ToLowerInvariant())
+            {
+                case "en": case "en-us": case "en-gb": return "en";
+                case "ru": case "ru-ru": return "ru";
+                case "ja": case "ja-jp": return "ja";
+                case "zh": case "zh-hans": case "zh-cn": case "zh-sg": return "zh-Hans";
+                case "ko": case "ko-kr": return "ko";
+                case "es": case "es-es": case "es-mx": case "es-419": return "es";
+                case "pt": case "pt-br": return "pt-BR";
+                default: return null;
+            }
+        }
+
+        // Only embedded, reviewed catalogs are read. Keep inserted file names and paths opaque.
+        private static readonly Lazy<Dictionary<string, Dictionary<string, string>>> Catalogs =
+            new Lazy<Dictionary<string, Dictionary<string, string>>>(LoadCatalogs);
+
+        private static List<string> ReadRows(string language)
+        {
+            var rows = new List<string>();
+            string name = "locales." + language + ".tsv";
+            using (var stream = typeof(I18n).Assembly.GetManifestResourceStream(name))
+            using (var reader = new StreamReader(stream, new UTF8Encoding(false, true)))
+            {
+                string line;
+                while ((line = reader.ReadLine()) != null)
+                {
+                    string id = (rows.Count + 1).ToString("D3", CultureInfo.InvariantCulture) + "\t";
+                    if (!line.StartsWith(id, StringComparison.Ordinal) || line.Length == id.Length)
+                        throw new InvalidDataException(name);
+                    rows.Add(line.Substring(id.Length));
+                }
+            }
+            return rows;
+        }
+
+        private static Dictionary<string, Dictionary<string, string>> LoadCatalogs()
+        {
+            var catalogs = new Dictionary<string, Dictionary<string, string>>();
+            var keys = ReadRows("en");
+            foreach (string language in Codes)
+            {
+                if (language == "en" || language == "ru") continue;
+                var rows = ReadRows(language);
+                if (keys.Count != rows.Count) throw new InvalidDataException(language);
+                var entries = new Dictionary<string, string>(StringComparer.Ordinal);
+                for (int i = 0; i < keys.Count; ++i) entries.Add(keys[i], rows[i]);
+                catalogs.Add(language, entries);
+            }
+            return catalogs;
+        }
+
+        private static string Localize(string english)
+        {
+            if (Code == "en") return english;
+            string key = english.Trim();
+            string translated;
+            if (!Catalogs.Value[Code].TryGetValue(key, out translated)) return english;
+            int start = english.Length - english.TrimStart().Length;
+            return english.Substring(0, start) + translated + english.Substring(start + key.Length);
+        }
 
         public static string T(string ru, string en)
         {
-            return English ? en : ru;
+            return Code == "ru" ? ru : Localize(en);
         }
 
         private static readonly Dictionary<string, string> Messages = new Dictionary<string, string>(StringComparer.Ordinal)
         {
+            { "XInput отсутствует или DLL неизвестна. Импорт и перезапись заблокированы.", "XInput is missing or unknown. Import and replacement are blocked." },
+            { "Проверить [Settings] не удалось. Нужен один раздел и SeparateTransferProfiles=1.", "Check the preset. It needs one [Settings] section and SeparateTransferProfiles=1." },
+            { "Повреждена резервная копия ручной установки.", "Manual installation backup did not pass validation." },
+            { "Доступен импорт с резервной копией. Сторонняя графика сохранится.", "Import with backup is available. Third-party graphics files will stay in place." },
+            { "Доступно обновление 0.1.0 → 0.2.0.", "Update available from 0.1.0 to 0.2.0." },
             { "Клиент не выбран", "No game selected" },
             { "Не определена", "Unknown" },
             { "Не удалось определить видеокарту", "Could not identify the graphics card" },
@@ -126,13 +210,13 @@ namespace ArkSetup
 
         public static string Message(string value)
         {
-            if (!English || String.IsNullOrEmpty(value)) return value;
+            if (Code == "ru" || String.IsNullOrEmpty(value)) return value;
 
             string translation;
-            if (Messages.TryGetValue(value, out translation)) return translation;
+            if (Messages.TryGetValue(value, out translation)) return Localize(translation);
             foreach (var prefix in Prefixes)
                 if (value.StartsWith(prefix.Key, StringComparison.Ordinal))
-                    return prefix.Value + value.Substring(prefix.Key.Length);
+                    return Localize(prefix.Value) + value.Substring(prefix.Key.Length);
 
             // The verification report and rollback errors contain a second message.
             if (value.StartsWith("Проверены файлы профиля (", StringComparison.Ordinal))
@@ -142,7 +226,7 @@ namespace ArkSetup
             }
             const string rolledBack = "Изменения отменены. ";
             if (value.StartsWith(rolledBack, StringComparison.Ordinal))
-                return "Changes rolled back. " + Message(value.Substring(rolledBack.Length));
+                return Localize("Changes rolled back. ") + Message(value.Substring(rolledBack.Length));
 
             const string incomplete = "Неполный откат, не запускайте игру. Резервная копия: ";
             if (value.StartsWith(incomplete, StringComparison.Ordinal))
@@ -151,19 +235,19 @@ namespace ArkSetup
                 string rest = value.Substring(incomplete.Length);
                 var id = Regex.Match(rest, @"\\\d{8}-\d{6}-[0-9a-f]{8} ");
                 int end = id.Success ? id.Index + id.Length : rest.Length;
-                return "Rollback incomplete. Do not start the game. Backup: " + rest.Substring(0, end) + Message(rest.Substring(end));
+                return Localize("Rollback incomplete. Do not start the game. Backup: ") + rest.Substring(0, end) + Message(rest.Substring(end));
             }
 
             // The operation summary may already be localized by T().
             const string backup = " Копия изменений в ";
             int path = value.IndexOf(backup + @"ShooterGame\", StringComparison.Ordinal);
             if (path > 0)
-                return Message(value.Substring(0, path)) + " Backup saved in " + value.Substring(path + backup.Length);
+                return Message(value.Substring(0, path)) + Localize(" Backup saved in ") + value.Substring(path + backup.Length);
 
             for (int i = 0; i < Patterns.GetLength(0); i++)
             {
                 var match = Regex.Match(value, Patterns[i, 0]);
-                if (match.Success) return match.Result(Patterns[i, 1]);
+                if (match.Success) return match.Result(Localize(Patterns[i, 1]));
             }
             return value;
         }

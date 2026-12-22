@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite the project and link the exact commit you tested. See NOTICE.md for the original split-screen implementation and graphics dependencies."
+type: software
+title: "ARK SplitScreen Enhanced"
+authors:
+  - name: "ARK SplitScreen Enhanced contributors"
+    website: "https://github.com/xlopiniumgreat/ARK-SplitScreen-Enhanced"
+repository-code: "https://github.com/xlopiniumgreat/ARK-SplitScreen-Enhanced"
+abstract: "A local two-player split-screen mod and multilingual Windows installer for ARK Survival Evolved on Steam PreAquatica 358.26. Supports two XInput controllers, side-by-side cameras, separate transfer storage and optional HSF frame generation."
+keywords:
+  - ARK Survival Evolved
+  - split screen
+  - local co-op
+  - XInput
+  - PreAquatica
+  - frame generation
+license: MIT
+references:
+  - type: software
+    title: "Ark-Survival-Evolved-Splitscreen"
+    authors:
+      - name: "JorgeMayo11789"
+    repository-code: "https://github.com/TheSplitScreenGuy/Ark-Survival-Evolved-Splitscreen"
+    commit: "68c410bda5fead19ba09d355e99e3a5843babf92"
+    version: "1.0"
+    license: MIT

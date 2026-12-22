@@ -52,7 +52,9 @@ function Get-TreeState($Tree, [switch]$ContentsOnly) {
         $relative = $item.FullName.Substring($Tree.Root.Length + 1)
         if ($ContentsOnly -and ($item.PSIsContainer -or $relative.StartsWith('ShooterGame\ARK-SplitScreen-Backup\'))) { continue }
         $digest = if ($item.PSIsContainer) { 'dir' } else { Get-TestDigest $item.FullName }
-        $time = if (!$ContentsOnly) { $item.LastWriteTimeUtc.Ticks }
+        # A parent directory listing can cache a timestamp from before the receipt was committed.
+        # Query the child directly on both sides of the comparison.
+        $time = if (!$ContentsOnly) { $item.Refresh(); $item.LastWriteTimeUtc.Ticks }
         "$relative|$digest|$time"
     }
     $rows -join "`n"
@@ -110,7 +112,13 @@ function Invoke-SetupCase($Tree, [string]$Action, [int]$Exit = 0, [string]$Langu
         $message = [IO.File]::ReadAllText("$log.err")
         throw "Step $script:step $Action returned $($process.ExitCode), expected $Exit. $message See $log.out"
     }
-    if ($readOnly) { Assert-TestCondition ((Get-TreeState $Tree) -ceq $before) "Unexpected write at step $script:step." }
+    if ($readOnly) {
+        $after = Get-TreeState $Tree
+        if ($after -cne $before) {
+            $diff = Compare-Object ($before -split "`n") ($after -split "`n") -CaseSensitive | Out-String
+            throw "Unexpected write at step $script:step.$diff"
+        }
+    }
     foreach ($file in $Tree.Protected.Keys) {
         Assert-TestCondition ((Get-TestDigest $file) -eq $Tree.Protected[$file]) "Protected file changed: $file"
     }
@@ -181,11 +189,12 @@ foreach ($mode in 'split','hsf') {
         Assert-TestCondition ((Get-TestDigest $path) -eq $custom[$path]) "Overwritten preference: $path"
     }
     if ($mode -eq 'hsf') {
-        foreach ($lang in 'en','ru') {
+        $reports = @()
+        foreach ($lang in 'en','ru','ja','zh-Hans','ko','es','pt-BR') {
             Invoke-SetupCase $tree diagnose -Language $lang
             Assert-TestCondition ($script:lastOutput.Contains('SplitScreen') -and $script:lastOutput.Contains('HSF')) "Missing profile information ($lang)."
-            if ($lang -eq 'en') { $english = $script:lastOutput }
-            else { Assert-TestCondition ($script:lastOutput -cne $english) 'Language switch had no effect.' }
+            Assert-TestCondition ($reports -cnotcontains $script:lastOutput) "Duplicate report language ($lang)."
+            $reports += $script:lastOutput
         }
     }
     Test-Removal $tree

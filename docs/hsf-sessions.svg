@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="546" viewBox="0 0 1024 546" role="img" aria-labelledby="title description" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title id="title">HSF frame rates in two separate runs on The Island</title>
+  <desc id="description">All five samples from each two-player session. At the cabin, shown FPS ranged from 79.1 to 101.9. At the green obelisk, the first reading was 0.5 real and 0.9 shown FPS, followed by four readings between 77.9 and 81.6 shown FPS.</desc>
+  <rect width="1024" height="546" rx="18" fill="#0e1620"/>
+  <path d="M18 0H1006Q1024 0 1024 18V112H0V18Q0 0 18 0" fill="#16222f"/>
+  <text x="36" y="37" fill="#a7bbc9" font-size="17" font-weight="bold" letter-spacing="1.3">THE ISLAND  /  TWO LOCAL VIEWS</text>
+  <text x="34" y="84" font-size="36" font-weight="bold" fill="#f0f7fb">Two sessions with HSF</text>
+  <g font-size="20" fill="#f0f7fb">
+    <path d="M638 66H678" stroke="#ffca77" stroke-width="3"/>
+    <circle cx="658" cy="66" r="6" fill="#ffca77"/>
+    <text x="691" y="73">Real FPS</text>
+    <path d="M819 66H859" stroke="#53e6ca" stroke-width="3"/>
+    <path d="M839 58L847 66L839 74L831 66Z" fill="#53e6ca"/>
+    <text x="872" y="73">Shown FPS</text>
+  </g>
+  <path d="M512 139V482" stroke="#334858"/>
+  <!-- Shared scales. Eight units per second and two units per frame per second. -->
+  <g transform="translate(0 0)" text-anchor="middle">
+    <text x="266" y="161" font-size="25" font-weight="bold" fill="#f0f7fb">Cabin</text>
+    <path d="M78 218H478M78 268H478M78 318H478M78 368H478M78 418H478" stroke="#334858" stroke-width="1.3"/>
+    <g fill="#a7bbc9" font-size="17" text-anchor="end">
+      <text x="57" y="224">100</text>
+      <text x="57" y="274">75</text>
+      <text x="57" y="324">50</text>
+      <text x="57" y="374">25</text>
+      <text x="57" y="424">0</text>
+    </g>
+    <polyline fill="none" stroke="#53e6ca" stroke-width="3" points="88.592,214.2 169.544,229.2 250.536,259.8 331.208,258.6 412.488,256.8"/>
+    <polyline fill="none" stroke="#ffca77" stroke-width="3" points="88.592,316.0 169.544,323.6 250.536,338.8 331.208,338.4 412.488,337.4"/>
+    <g font-size="19" font-weight="bold">
+      <g transform="translate(88.592 0)">
+        <path transform="translate(0 214.2)" d="M0 -9L9 0L0 9L-9 0Z" fill="#53e6ca" stroke="#0e1620" stroke-width="1.5"/>
+        <circle cy="316.0" r="6" fill="#ffca77" stroke="#0e1620" stroke-width="1.5"/>
+        <rect x="-28" y="179.2" width="56" height="21" fill="#0e1620"/>
+        <text y="196.2" fill="#53e6ca">101.9</text>
+        <rect x="-24" y="327.0" width="48" height="21" fill="#0e1620"/>
+        <text y="344.0" fill="#ffca77">51.0</text>
+        <text y="476" font-size="18" font-weight="normal" fill="#a7bbc9">1.3 s</text>
+      </g>
+      <g transform="translate(169.544 0)">
+        <path transform="translate(0 229.2)" d="M0 -9L9 0L0 9L-9 0Z" fill="#53e6ca" stroke="#0e1620" stroke-width="1.5"/>
+        <circle cy="323.6" r="6" fill="#ffca77" stroke="#0e1620" stroke-width="1.5"/>
+        <rect x="-28" y="194.2" width="56" height="21" fill="#0e1620"/>
+        <text y="211.2" fill="#53e6ca">94.4</text>
+        <rect x="-24" y="334.6" width="48" height="21" fill="#0e1620"/>
+        <text y="351.6" fill="#ffca77">47.2</text>
+        <text y="476" font-size="18" font-weight="normal" fill="#a7bbc9">11.4 s</text>
+      </g>
+      <g transform="translate(250.536 0)">
+        <path transform="translate(0 259.8)" d="M0 -9L9 0L0 9L-9 0Z" fill="#53e6ca" stroke="#0e1620" stroke-width="1.5"/>
+        <circle cy="338.8" r="6" fill="#ffca77" stroke="#0e1620" stroke-width="1.5"/>
+        <rect x="-28" y="224.8" width="56" height="21" fill="#0e1620"/>
+        <text y="241.8" fill="#53e6ca">79.1</text>
+        <rect x="-24" y="349.8" width="48" height="21" fill="#0e1620"/>
+        <text y="366.8" fill="#ffca77">39.6</text>
+        <text y="476" font-size="18" font-weight="normal" fill="#a7bbc9">21.6 s</text>
+      </g>
+      <g transform="translate(331.208 0)">
+        <path transform="translate(0 258.6)" d="M0 -9L9 0L0 9L-9 0Z" fill="#53e6ca" stroke="#0e1620" stroke-width="1.5"/>
+        <circle cy="338.4" r="6" fill="#ffca77" stroke="#0e1620" stroke-width="1.5"/>
+        <rect x="-28" y="223.6" width="56" height="21" fill="#0e1620"/>
+        <text y="240.6" fill="#53e6ca">79.7</text>
+        <rect x="-24" y="349.4" width="48" height="21" fill="#0e1620"/>
+        <text y="366.4" fill="#ffca77">39.8</text>
+        <text y="476" font-size="18" font-weight="normal" fill="#a7bbc9">31.7 s</text>
+      </g>
+      <g transform="translate(412.488 0)">
+        <path transform="translate(0 256.8)" d="M0 -9L9 0L0 9L-9 0Z" fill="#53e6ca" stroke="#0e1620" stroke-width="1.5"/>
+        <circle cy="337.4" r="6" fill="#ffca77" stroke="#0e1620" stroke-width="1.5"/>
+        <rect x="-28" y="221.8" width="56" height="21" fill="#0e1620"/>
+        <text y="238.8" fill="#53e6ca">80.6</text>
+        <rect x="-24" y="348.4" width="48" height="21" fill="#0e1620"/>
+        <text y="365.4" fill="#ffca77">40.3</text>
+        <text y="476" font-size="18" font-weight="normal" fill="#a7bbc9">41.8 s</text>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(508 0)" text-anchor="middle">
+    <text x="266" y="161" font-size="25" font-weight="bold" fill="#f0f7fb">Green obelisk</text>
+    <path d="M78 218H478M78 268H478M78 318H478M78 368H478M78 418H478" stroke="#334858" stroke-width="1.3"/>
+    <g fill="#a7bbc9" font-size="17" text-anchor="end">
+      <text x="57" y="224">100</text>
+      <text x="57" y="274">75</text>
+      <text x="57" y="324">50</text>
+      <text x="57" y="374">25</text>
+      <text x="57" y="424">0</text>
+    </g>
+    <polyline fill="none" stroke="#53e6ca" stroke-width="3" points="116.592,416.2 197.624,254.8 278.696,260.8 359.344,260.8 440.160,262.2"/>
+    <polyline fill="none" stroke="#ffca77" stroke-width="3" points="116.592,417.0 197.624,336.4 278.696,339.4 359.344,339.4 440.160,340.0"/>
+    <g font-size="19" font-weight="bold">
+      <g transform="translate(116.592 0)">
+        <path transform="translate(0 416.2)" d="M0 -9L9 0L0 9L-9 0Z" fill="#53e6ca" stroke="#0e1620" stroke-width="1.5"/>
+        <circle cy="417.0" r="4" fill="#ffca77" stroke="#0e1620" stroke-width="1.5"/>
+        <rect x="-35" y="381.2" width="35" height="21" fill="#0e1620"/>
+        <text x="-18" y="398.2" fill="#53e6ca">0.9</text>
+        <rect x="-24" y="428.0" width="48" height="21" fill="#0e1620"/>
+        <text y="445.0" fill="#ffca77">0.5</text>
+        <text y="476" font-size="18" font-weight="normal" fill="#a7bbc9">4.8 s</text>
+      </g>
+      <g transform="translate(197.624 0)">
+        <path transform="translate(0 254.8)" d="M0 -9L9 0L0 9L-9 0Z" fill="#53e6ca" stroke="#0e1620" stroke-width="1.5"/>
+        <circle cy="336.4" r="6" fill="#ffca77" stroke="#0e1620" stroke-width="1.5"/>
+        <rect x="-28" y="219.8" width="56" height="21" fill="#0e1620"/>
+        <text y="236.8" fill="#53e6ca">81.6</text>
+        <rect x="-8" y="347.4" width="48" height="21" fill="#0e1620"/>
+        <text x="16" y="364.4" fill="#ffca77">40.8</text>
+        <text y="476" font-size="18" font-weight="normal" fill="#a7bbc9">15.0 s</text>
+      </g>
+      <g transform="translate(278.696 0)">
+        <path transform="translate(0 260.8)" d="M0 -9L9 0L0 9L-9 0Z" fill="#53e6ca" stroke="#0e1620" stroke-width="1.5"/>
+        <circle cy="339.4" r="6" fill="#ffca77" stroke="#0e1620" stroke-width="1.5"/>
+        <rect x="-28" y="225.8" width="56" height="21" fill="#0e1620"/>
+        <text y="242.8" fill="#53e6ca">78.6</text>
+        <rect x="-24" y="350.4" width="48" height="21" fill="#0e1620"/>
+        <text y="367.4" fill="#ffca77">39.3</text>
+        <text y="476" font-size="18" font-weight="normal" fill="#a7bbc9">25.1 s</text>
+      </g>
+      <g transform="translate(359.344 0)">
+        <path transform="translate(0 260.8)" d="M0 -9L9 0L0 9L-9 0Z" fill="#53e6ca" stroke="#0e1620" stroke-width="1.5"/>
+        <circle cy="339.4" r="6" fill="#ffca77" stroke="#0e1620" stroke-width="1.5"/>
+        <rect x="-28" y="225.8" width="56" height="21" fill="#0e1620"/>
+        <text y="242.8" fill="#53e6ca">78.6</text>
+        <rect x="-24" y="350.4" width="48" height="21" fill="#0e1620"/>
+        <text y="367.4" fill="#ffca77">39.3</text>
+        <text y="476" font-size="18" font-weight="normal" fill="#a7bbc9">35.2 s</text>
+      </g>
+      <g transform="translate(440.160 0)">
+        <path transform="translate(0 262.2)" d="M0 -9L9 0L0 9L-9 0Z" fill="#53e6ca" stroke="#0e1620" stroke-width="1.5"/>
+        <circle cy="340.0" r="6" fill="#ffca77" stroke="#0e1620" stroke-width="1.5"/>
+        <rect x="-28" y="227.2" width="56" height="21" fill="#0e1620"/>
+        <text y="244.2" fill="#53e6ca">77.9</text>
+        <rect x="-24" y="351.0" width="48" height="21" fill="#0e1620"/>
+        <text y="368.0" fill="#ffca77">39.0</text>
+        <text y="476" font-size="18" font-weight="normal" fill="#a7bbc9">45.3 s</text>
+      </g>
+    </g>
+  </g>
+  <path d="M36 495H986" stroke="#334858"/>
+  <text x="36" y="528" font-size="18" fill="#a7bbc9">Each timeline starts when both players became active. All five readings from each run are included.</text>
+</svg>

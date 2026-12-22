@@ -1,0 +1,222 @@
+001	Jogo local com geração de quadros em placas NVIDIA RTX
+002	Duas telas e controles independentes sem instalar complementos gráficos
+003	Duas telas e geração de quadros
+004	Duas telas e controles independentes
+005	Requer uma placa de vídeo NVIDIA RTX
+006	Não adiciona componentes gráficos
+007	Apenas local
+008	Sem BattlEye
+009	Pasta do ARK
+010	Procurar…
+011	Verificar
+012	Perfil de instalação
+013	Requisitos e arquivos do HSF
+014	Diagnóstico
+015	Veja o relatório da pasta selecionada.
+016	Verificar arquivos
+017	Remover
+018	Fechar
+019	Jogo ainda não verificado
+020	Verificação incompleta
+021	Selecione a pasta do ARK ou cole o caminho de ShooterGame.exe e clique em Verificar.
+022	Instalação manual
+023	Instalado  ·
+024	Feche o ARK antes de instalar.
+025	Importar
+026	Gerencie esta instalação do SplitScreen pelo instalador.
+027	Só o SplitScreen será importado. Se você instalou o HSF separadamente, ele será mantido como está.
+028	Se você remover o mod pelo instalador, ele restaurará a instalação manual original.
+029	Atualizar
+030	Reparar
+031	Trocar perfil
+032	Instalar
+033	Verifique a instalação e restaure os arquivos ausentes.
+034	O Direct3D 11 exige o modo janela. A geração de quadros é experimental nas placas das séries RTX 20 e 30.
+035	Troca para o perfil básico
+036	O instalador removerá os componentes gráficos que instalou neste perfil e fará backup das configurações.
+037	O instalador fará um backup dos arquivos antes de substituí-los e ativará a tela dividida.
+038	Nenhuma placa NVIDIA RTX detectada. Só o SplitScreen está disponível neste computador.
+039	Os mundos, sobreviventes e dados do obelisco permanecerão onde estão.
+040	Selecione a pasta ARK, ShooterGame ou Win64
+041	Verificando o jogo…
+042	Detectando a versão do jogo e a placa de vídeo…
+043	Não foi possível verificar esta pasta.
+044	Feche o ARK. Você precisará confirmar a importação.
+045	A instalação não está disponível para este cliente do jogo.
+046	A versão 0.2.0 está disponível. Atualize o perfil instalado ou selecione outro.
+047	Troque de perfil ou verifique os arquivos instalados.
+048	Confira o caminho do jogo e tente de novo.
+049	Não foi possível verificar o jogo
+050	Importar o SplitScreen?
+051	O instalador fará um backup da instalação manual e gerenciará apenas o SplitScreen.
+052	O HSF não será instalado. Se você já instalou o HSF separadamente, os arquivos dele serão mantidos.
+053	Usar apenas o SplitScreen?
+054	O instalador removerá os componentes do HSF adicionados por ele. O SplitScreen continuará ativo.
+055	Será feito um backup das configurações. Os sobreviventes e os dados do jogador 2 serão preservados.
+056	Desinstalar e restaurar os arquivos originais?
+057	Antes de remover o mod, baixe em um mapa todos os sobreviventes e criaturas que você enviou e retire seus itens do obelisco.
+058	Os dados do jogador 2 serão preservados. Sem o mod, talvez você perca o acesso ao armazenamento separado desse jogador.
+059	O instalador restaurará os arquivos e as configurações originais, inclusive os de instalações manuais importadas.
+060	Desinstalar
+061	Diagnóstico concluído
+062	Verificação concluída
+063	Remoção concluída
+064	Importação concluída
+065	$1 está pronto
+066	Preparando…
+067	Operação incompleta
+068	Inicie o ARK sem o BattlEye e escolha o modo de um jogador. Quando o anfitrião aparecer no mundo, pressione Menu ou Start no segundo controle.
+069	Relatório de diagnóstico
+070	Copiar relatório
+071	Copiado
+072	Pressione Ctrl+C
+073	Cancelar
+074	Abrir este link no navegador
+075	A geração de quadros requer três componentes de terceiros.
+076	HSF 0.13 de Capt-Hunter, ReShade 6.8 Full Add-On e iMMERSE LaunchPad.
+077	Com o Direct3D 11, use o modo janela ou janela sem bordas. O HSF usa hsf-dlssg-helper64.exe para exibir os quadros gerados.
+078	Só para jogo local sem BattlEye. Recurso experimental nas RTX 20 e 30.
+079	O HSF é exclusivo para uso não comercial. A versão Full Add-On do ReShade não tem assinatura digital. Confira as licenças e as fontes de download antes de instalar esses componentes.
+080	Licença do HSF
+081	Licença do iMMERSE
+082	Origem dos arquivos
+083	Escolher pasta…
+084	Selecione a pasta com HSF-0.13.zip, iMMERSE.zip e ReShade_Setup_6.8.0_Addon.exe
+085	Usar a internet
+086	Salvar seleção
+087	Baixar dos sites oficiais
+088	Mantenha HSF-0.13.zip, iMMERSE.zip e ReShade_Setup_6.8.0_Addon.exe como estão.
+089	O instalador validará as somas de verificação dos arquivos.
+090	O instalador baixará os arquivos via HTTPS e validará as somas de verificação.
+091	Se já tiver os arquivos, selecione a pasta onde estão.
+092	Aceitar e instalar
+093	Aceitar, baixar e instalar
+094	· conecte dois controles
+095	indisponível
+096	Sem dados recentes das câmeras.
+097	Na última inicialização, o jogo registrou as duas telas.
+098	O último registro indica um jogador. Pressione Menu ou Start para entrar como jogador 2 (P2).
+099	Ainda não foi possível confirmar se as duas telas estão ativas.
+100	Executando verificações somente de leitura
+101	manual
+102	não instalado
+103	Perfil ·
+104	Verificação de arquivos ·
+105	Verificando componentes gráficos e logs
+106	HSF / DXGI · detectados arquivos que o instalador não gerencia.
+107	HSF · não instalado por este instalador.
+108	O HSF requer uma placa de vídeo NVIDIA RTX.
+109	O arquivo de log está em uso.
+110	Não foi possível acessar o arquivo de log.
+111	Depois de usar Alt+Tab, volte ao ARK e confira se a janela ativa exibe 2×.
+112	Concluído
+113	Use --accept-import para confirmar a importação da instalação manual.
+114	O XInput está ausente ou não foi reconhecido. A importação e a substituição estão bloqueadas.
+115	Verifique a predefinição. Ela deve conter uma única seção [Settings] e a opção SeparateTransferProfiles=1.
+116	O backup da instalação manual não passou na validação.
+117	É possível importar com backup. Os arquivos gráficos de terceiros serão mantidos.
+118	Atualização disponível da versão 0.1.0 para a 0.2.0.
+119	O instalador já gerencia esta instalação.
+120	Instalação manual original restaurada.
+121	SplitScreen importado. Os arquivos gráficos existentes foram mantidos.
+122	Atualização para a versão 0.2.0 concluída.
+123	Idioma
+124	Reversão incompleta. Não inicie o jogo. Backup:
+125	Backup salvo em
+126	Escolha o idioma da instalação
+127	Nenhum jogo selecionado
+128	Desconhecido
+129	Não foi possível identificar a placa de vídeo
+130	Pasta do jogo não encontrada.
+131	Selecione a pasta ARK, ShooterGame ou Win64 ou o arquivo ShooterGame.exe.
+132	Faltam recursos do jogo ou o arquivo ShooterGame.uproject.
+133	A versão da Epic Games ainda não é compatível.
+134	Versão do jogo não reconhecida. A única versão compatível é a Steam Win64 PreAquatica 358.26.
+135	Uma operação foi interrompida. Não inicie o jogo. Verifique ARK-SplitScreen-Backup e unfinished.txt.
+136	Esta instalação é incompatível ou está danificada. Use o instalador original.
+137	O backup de Engine.ini não passou na verificação.
+138	Selecione a pasta do jogo para verificar.
+139	Versão do jogo não reconhecida
+140	Cópia · 358.26
+141	Jogo verificado. O mod não está instalado.
+142	O SplitScreen está instalado.
+143	O SplitScreen + HSF está instalado.
+144	Foram detectados complementos de terceiros. O HSF exige uma configuração limpa do ReShade.
+145	Verifique SeparateTransferProfiles em ArkSplitscreen.ini. As transferências são arriscadas com o isolamento de perfis desativado.
+146	Ainda não há amostras do HSF. Abra um mundo no modo janela sem bordas, mantenha a janela do jogo ativa por um minuto e verifique novamente.
+147	Log do HSF indisponível. Não foi possível verificar a geração de quadros.
+148	Acesso negado a HSF.log. Não foi possível verificar a geração de quadros.
+149	Outra instalação já está em andamento.
+150	Operação desconhecida.
+151	Verificando os hashes SHA-256 e o estado do jogo
+152	O instalador ainda não instalou nada aqui.
+153	Nenhuma placa NVIDIA RTX compatível foi detectada. É possível usar apenas o SplitScreen.
+154	Os arquivos do jogo mudaram. Execute o instalador novamente.
+155	A tela dividida está desativada em Engine.ini. Execute o instalador novamente.
+156	Verificado
+157	Verificando a compatibilidade dos componentes
+158	Verificando os arquivos novamente
+159	A configuração mudou durante a instalação.
+160	Os arquivos e as configurações já estão em dia.
+161	Selecione a pasta do ARK.
+162	Escolha um caminho absoluto em uma unidade local.
+163	A instalação só é possível em uma unidade local.
+164	Selecione a pasta do ARK em vez da raiz da unidade.
+165	Caminho muito longo. Escolha um caminho mais curto para o jogo.
+166	Caminho inválido no pacote.
+167	O caminho aponta para fora da pasta de destino.
+168	Espaço em disco insuficiente para instalar com segurança.
+169	A pasta da transação já existe.
+170	Preparando os arquivos e o backup
+171	Comprimento de caminho inválido no pacote gráfico.
+172	Caminho inválido no pacote gráfico.
+173	A lista de somas de verificação do HSF está corrompida.
+174	A lista de arquivos do HSF está incompleta.
+175	O download terminou antes que o arquivo inteiro fosse recebido.
+176	O arquivo é maior do que o esperado.
+177	O instalador bloqueou um redirecionamento para um endereço não autorizado.
+178	Redirecionamento inválido durante o download.
+179	Versão desconhecida do iMMERSE.
+180	Entrada de diretório inválida no arquivo compactado.
+181	Verificando os arquivos do HSF, ReShade e LaunchPad
+182	Todos os arquivos do perfil gráfico foram verificados
+183	Use --game seguido do caminho completo.
+184	Leia os termos do HSF e use --accept-hsf.
+185	Mod removido.
+186	SplitScreen + HSF instalado.
+187	SplitScreen instalado.
+188	Alterações revertidas.
+189	Recurso do instalador ausente:
+190	Falha ao verificar o pacote:
+191	Link detectado no caminho de instalação:
+192	Encontrada uma pasta no lugar de um arquivo:
+193	Tamanho de arquivo inesperado:
+194	Conflito de nomes:
+195	Operação duplicada para
+196	Arquivo alterado durante a verificação:
+197	Falha ao gravar
+198	Aplicando alterações ·
+199	Falha na verificação final de
+200	Resposta inválida ou tamanho de arquivo incorreto:
+201	Tempo limite excedido ao baixar
+202	Redirecionamentos demais ao baixar
+203	Baixando
+204	Verificando
+205	A pasta selecionada deve conter um arquivo comum chamado
+206	Tamanho de arquivo incorreto:
+207	O hash SHA-256 não confere para
+208	Há arquivos demais em
+209	Nome de entrada duplicado ou inválido em
+210	Arquivo ou tamanho inesperado em
+211	Não foi possível verificar
+212	É necessário informar um valor para
+213	Feche o ARK e o HSF antes de instalar ($1).
+214	Verifique se algum mod gráfico está em conflito com $1. A instalação do HSF foi interrompida.
+215	Arquivo não gerenciado encontrado ($1). Nenhum arquivo foi sobrescrito. Escolha uma cópia limpa ou resolva o conflito manualmente.
+216	Arquivo modificado ($1). A instalação foi interrompida para preservar suas alterações.
+217	Arquivo ausente ($1). Reinstale este perfil.
+218	Não foi possível baixar $1 de $2. Verifique a conexão ou selecione arquivos locais.
+219	Verificação concluída para os arquivos do perfil ($1) e a opção bUseSplitscreen.
+220	Os registros recentes de HSF.log não confirmam a geração de quadros. Última amostra às $1. Mantenha a janela do ARK ativa e confira a aba HSF no ReShade.
+221	HSF.log · $1 · geração de quadros ×$2 · $3 → $4 FPS.
+222	HSF.log · $1 · geração de quadros ×$2 · $3 → $4 FPS. A geração de quadros estava desativada na última amostra.

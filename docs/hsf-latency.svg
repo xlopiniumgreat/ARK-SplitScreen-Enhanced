@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="590" viewBox="0 0 1024 590" role="img" aria-labelledby="title description" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title id="title">HSF timer and Reflex report for four active samples</title>
+  <desc id="description">The HSF timer ranges from 22.1 to 28.2 milliseconds. The Reflex report ranges from 37.9 to 55.6 milliseconds. These software readings do not measure end-to-end input latency.</desc>
+  <rect width="1024" height="590" rx="18" fill="#0e1620"/>
+  <path d="M18 0H1006Q1024 0 1024 18V112H0V18Q0 0 18 0" fill="#16222f"/>
+  <g fill="#a7bbc9" font-size="17" font-weight="bold" letter-spacing="1.3">
+    <text x="36" y="37">THE ISLAND  /  TWO LOCAL VIEWS</text>
+    <text x="986" y="37" text-anchor="end">4 ACTIVE SAMPLES</text>
+  </g>
+  <text x="34" y="84" font-size="36" font-weight="bold" fill="#f0f7fb">Timing reports with HSF ×2</text>
+  <text x="986" y="81" font-size="23" text-anchor="end" fill="#f0f7fb">Milliseconds</text>
+  <g font-size="19" fill="#f0f7fb">
+    <circle cx="45" cy="144" r="8" fill="#53e6ca"/>
+    <text x="65" y="151">HSF timer</text>
+    <path d="M199 134L209 144L199 154L189 144Z" fill="#ffca77"/>
+    <text x="220" y="151">Reflex report</text>
+    <text x="986" y="151" fill="#a7bbc9" text-anchor="end">RTX 3070 Ti Laptop · 1920 × 1080 · Direct3D 11</text>
+  </g>
+  <!-- Both metrics use the same zero at y=472 and 4.5 units per millisecond. -->
+  <path d="M111 202H986M111 269.5H986M111 337H986M111 404.5H986M111 472H986" stroke="#334858" stroke-width="1.3"/>
+  <g fill="#a7bbc9" font-size="18" text-anchor="end">
+    <text x="94" y="208">60 ms</text>
+    <text x="94" y="275.5">45 ms</text>
+    <text x="94" y="343">30 ms</text>
+    <text x="94" y="410.5">15 ms</text>
+    <text x="94" y="478">0 ms</text>
+  </g>
+  <g fill="#a7bbc9" font-size="18">
+    <text x="36" y="509">Elapsed</text>
+  </g>
+  <g text-anchor="middle" font-size="21" font-weight="bold">
+    <g transform="translate(210.00 0)">
+      <path d="M0 202V472" stroke="#2d4051" stroke-dasharray="4 6"/>
+      <g transform="translate(0 372.55)">
+        <circle r="8" fill="#53e6ca"/>
+        <rect x="-28" y="15" width="56" height="24" fill="#0e1620"/>
+        <text y="34" fill="#53e6ca">22.1</text>
+      </g>
+      <g transform="translate(0 264.10)">
+        <path d="M0 -10L10 0L0 10L-10 0Z" fill="#ffca77"/>
+        <rect x="-28" y="-38" width="56" height="24" fill="#0e1620"/>
+        <text y="-19" fill="#ffca77">46.2</text>
+      </g>
+      <text y="509" fill="#f0f7fb" font-weight="normal">10.1 s</text>
+    </g>
+    <g transform="translate(437.36 0)">
+      <path d="M0 202V472" stroke="#2d4051" stroke-dasharray="4 6"/>
+      <g transform="translate(0 345.10)">
+        <circle r="8" fill="#53e6ca"/>
+        <rect x="-28" y="15" width="56" height="24" fill="#0e1620"/>
+        <text y="34" fill="#53e6ca">28.2</text>
+      </g>
+      <g transform="translate(0 269.95)">
+        <path d="M0 -10L10 0L0 10L-10 0Z" fill="#ffca77"/>
+        <rect x="-28" y="-38" width="56" height="24" fill="#0e1620"/>
+        <text y="-19" fill="#ffca77">44.9</text>
+      </g>
+      <text y="509" fill="#f0f7fb" font-weight="normal">20.2 s</text>
+    </g>
+    <g transform="translate(664.37 0)">
+      <path d="M0 202V472" stroke="#2d4051" stroke-dasharray="4 6"/>
+      <g transform="translate(0 352.30)">
+        <circle r="8" fill="#53e6ca"/>
+        <rect x="-28" y="15" width="56" height="24" fill="#0e1620"/>
+        <text y="34" fill="#53e6ca">26.6</text>
+      </g>
+      <g transform="translate(0 221.80)">
+        <path d="M0 -10L10 0L0 10L-10 0Z" fill="#ffca77"/>
+        <rect x="-28" y="-38" width="56" height="24" fill="#0e1620"/>
+        <text y="-19" fill="#ffca77">55.6</text>
+      </g>
+      <text y="509" fill="#f0f7fb" font-weight="normal">30.3 s</text>
+    </g>
+    <g transform="translate(892.02 0)">
+      <path d="M0 202V472" stroke="#2d4051" stroke-dasharray="4 6"/>
+      <g transform="translate(0 358.15)">
+        <circle r="8" fill="#53e6ca"/>
+        <rect x="-28" y="15" width="56" height="24" fill="#0e1620"/>
+        <text y="34" fill="#53e6ca">25.3</text>
+      </g>
+      <g transform="translate(0 301.45)">
+        <path d="M0 -10L10 0L0 10L-10 0Z" fill="#ffca77"/>
+        <rect x="-28" y="-38" width="56" height="24" fill="#0e1620"/>
+        <text y="-19" fill="#ffca77">37.9</text>
+      </g>
+      <text y="509" fill="#f0f7fb" font-weight="normal">40.4 s</text>
+    </g>
+  </g>
+  <path d="M36 537H986" stroke="#334858"/>
+  <text x="36" y="570" font-size="18" fill="#a7bbc9">HSF and Reflex report separate timings. Neither measures end-to-end input latency.</text>
+</svg>

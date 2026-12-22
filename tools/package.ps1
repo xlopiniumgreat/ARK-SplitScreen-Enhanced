@@ -12,7 +12,14 @@ if ((Get-Item -LiteralPath "$root\out").LinkType -or (Get-Item -LiteralPath $tar
 
 $docs=@('README.md','README-RU.md','TECHNICAL.md','TECHNICAL-RU.md','TEST-RU.md','CHANGELOG.md',
     'LICENSE','NOTICE.md','SECURITY.md','CONTRIBUTING.md','docs\setup-ru.png','docs\setup-en.png')
+$docs+=@('CITATION.cff','docs\the-island-split-screen.jpg','docs\split-screen-hsf.jpg',
+    'docs\hsf-sessions.svg','docs\hsf-sessions.csv',
+    'docs\split-screen-pc.md','docs\two-controllers.md','docs\vertical-split-screen.md',
+    'docs\inventory-input.md','docs\cave-black-screen.md','docs\character-transfer.md','docs\aquatica-support.md',
+    'docs\frame-generation.md','docs\hsf-fps.svg','docs\hsf-latency.svg','docs\hsf-samples.csv')
 $sources=$docs+@('.gitignore','.gitattributes','app.manifest','build.ps1',
+    'locales\en.tsv','locales\ja.tsv','locales\zh-Hans.tsv','locales\ko.tsv','locales\es.tsv','locales\pt-BR.tsv',
+    'tests\check_locales.py',
     'Program.cs','SetupWindow.cs','Disk.cs','Engine.cs','I18n.cs','EngineIni.cs','Migration.cs','Diagnostics.cs','Graphics.cs',
     'assets\setup.ico','assets\ReShade.ini','assets\ReShadePreset.ini','assets\graphics.tsv','assets\ReShade-LICENSE.md',
     'core\build.bat','core\LICENSE','core\build\ArkSplitscreen.ini','core\src\CaveLighting.inc','core\src\ClientGuard.inc',

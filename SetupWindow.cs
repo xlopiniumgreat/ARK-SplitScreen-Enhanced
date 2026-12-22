@@ -268,6 +268,7 @@ namespace ArkSetup
 
         private readonly LayoutUnits ui = new LayoutUnits();
         private readonly ToolTip tip = new ToolTip { AutoPopDelay = 16000, InitialDelay = 350 };
+        private readonly ContextMenuStrip languages = new ContextMenuStrip();
         private readonly Icon appIcon;
         private readonly Panel sheet, entry, status, rail;
         private readonly TextBox directory;
@@ -308,9 +309,22 @@ namespace ArkSetup
             language = ui.Button(header, "", Tone.Outline, 721, 25, 74, 40, delegate
             {
                 if (operation != Operation.Idle) return;
-                I18n.English = !I18n.English;
-                TranslateWindow();
+                languages.Show(language, new Point(language.Width, language.Height), ToolStripDropDownDirection.BelowLeft);
             });
+            languages.Font = ui.Type(15, false);
+            for (int i = 0; i < I18n.Codes.Length; i++)
+            {
+                var item = new ToolStripMenuItem(I18n.Names[i]) {
+                    Tag = I18n.Codes[i], Padding = new Padding(ui.U(6), ui.U(5), ui.U(12), ui.U(5))
+                };
+                item.Click += delegate
+                {
+                    if (operation != Operation.Idle) return;
+                    I18n.Code = (string)item.Tag;
+                    TranslateWindow();
+                };
+                languages.Items.Add(item);
+            }
 
             folderTitle = ui.Caption(sheet, "", 28, 104, 255, 25, 16, true, Heading);
             current = ui.Caption(sheet, "", 292, 104, 503, 25, 14, true, Mint);
@@ -401,7 +415,7 @@ namespace ArkSetup
 
         protected override void Dispose(bool disposing)
         {
-            if (disposing) tip.Dispose();
+            if (disposing) { tip.Dispose(); languages.Dispose(); }
             base.Dispose(disposing);
             if (disposing && appIcon != null) appIcon.Dispose();
         }
@@ -472,9 +486,13 @@ namespace ArkSetup
         // Keep the original result and the selected profile when changing languages.
         private void TranslateWindow()
         {
-            language.Text = T("EN", "RU");
-            language.AccessibleName = T("Switch to English", "Переключить на русский");
-            tip.SetToolTip(language, language.AccessibleName);
+            language.Text = I18n.Code.Substring(0, 2).ToUpperInvariant() + "  ▾";
+            foreach (ToolStripMenuItem item in languages.Items)
+            {
+                item.Checked = (string)item.Tag == I18n.Code;
+                if (item.Checked) language.AccessibleName = T("Язык", "Language") + " · " + item.Text;
+            }
+            tip.SetToolTip(language, T("Выберите язык мастера", "Select a setup language"));
             localOnly.Text = T("Только локальная игра", "Local play only");
             antiCheat.Text = T("Запуск без BattlEye", "Launch without BattlEye");
             folderTitle.Text = directory.AccessibleName = T("Папка ARK", "ARK folder");
@@ -699,7 +717,7 @@ namespace ArkSetup
             Func<string> caption = () => diagnosis ? T("Диагностика завершена", "Diagnostics complete") :
                 mode == "verify" ? T("Проверка завершена", "Verification complete") :
                 mode == "remove" ? T("Удаление завершено", "Removal complete") :
-                import ? T("Импорт завершён", "Import complete") : TitleOf(mode) + T(" готов", " is ready");
+                import ? T("Импорт завершён", "Import complete") : T("$1 готов", "$1 is ready").Replace("$1", TitleOf(mode));
             string resultMessage = null;
             Exception failure = null;
             operation = Operation.Writing;
@@ -837,20 +855,19 @@ namespace ArkSetup
                 ui.Caption(body, T("Для генерации кадров нужны три сторонних компонента.", "Frame generation requires three third-party components."),
                     23, 55, 589, 27, 15, true, Heading);
                 ui.Caption(body, T("HSF 0.13 от Capt-Hunter, ReShade 6.8 Full Add-On и iMMERSE LaunchPad.\r\n", "HSF 0.13 by Capt-Hunter, ReShade 6.8 Full Add-On and iMMERSE LaunchPad.\r\n") +
-                    T("На Direct3D 11 используйте окно без рамки или оконный режим. HSF\r\n", "Use windowed or borderless mode with Direct3D 11. HSF uses\r\n") +
-                    T("показывает промежуточные кадры через hsf-dlssg-helper64.exe.", "hsf-dlssg-helper64.exe to display generated frames."),
+                    T("На Direct3D 11 используйте окно без рамки или оконный режим. HSF показывает промежуточные кадры через hsf-dlssg-helper64.exe.",
+                      "Use windowed or borderless mode with Direct3D 11. HSF uses hsf-dlssg-helper64.exe to display generated frames."),
                     23, 83, 590, 72, 15, false, Muted);
                 ui.Caption(body, T("Только локальная игра без BattlEye. На RTX 20 и 30 режим экспериментальный.", "Local play without BattlEye only. Experimental on RTX 20 and 30 series GPUs."),
                     23, 162, 595, 28, 14, true, Amber);
-                ui.Caption(body, T("HSF предоставляется для некоммерческого использования. Полная версия\r\n", "HSF is for non-commercial use only. The Full Add-On build of ReShade\r\n") +
-                    T("ReShade для дополнений не подписана. Перед установкой ознакомьтесь\r\n", "is unsigned. Review the licenses and download sources before installing\r\n") +
-                    T("с условиями и источниками файлов.", "these components."),
+                ui.Caption(body, T("HSF предоставляется для некоммерческого использования. Полная версия ReShade для дополнений не подписана. Перед установкой ознакомьтесь с условиями и источниками файлов.",
+                    "HSF is for non-commercial use only. The Full Add-On build of ReShade is unsigned. Review the licenses and download sources before installing these components."),
                     23, 190, 590, 70, 15, false, Heading);
                 WebLink(body, T("Условия HSF", "HSF license"), "https://github.com/Capt-Hunter/HSF/blob/v0.13/LICENSE", 12, 118);
                 WebLink(body, "HSF 0.13", "https://github.com/Capt-Hunter/HSF/releases/tag/v0.13", 138, 94);
                 WebLink(body, "ReShade", "https://reshade.me/", 252, 92);
                 WebLink(body, "iMMERSE", "https://github.com/martymcmodding/iMMERSE", 364, 94);
-                WebLink(body, T("Условия iMMERSE", "iMMERSE license"), "https://github.com/martymcmodding/iMMERSE/blob/main/LICENSE", 474, 145);
+                WebLink(body, T("Условия iMMERSE", "iMMERSE license"), "https://github.com/martymcmodding/iMMERSE/blob/main/LICENSE", 459, 165);
 
                 string selected = packages;
                 ui.Caption(body, T("Источник файлов", "File source"), 23, 305, 312, 28, 16, true, Heading);

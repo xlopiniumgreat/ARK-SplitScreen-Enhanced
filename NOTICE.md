@@ -6,7 +6,7 @@
 
 The core derives from [Ark-Survival-Evolved-Splitscreen by TheSplitScreenGuy](https://github.com/TheSplitScreenGuy/Ark-Survival-Evolved-Splitscreen), [v1.0 at 68c410b](https://github.com/TheSplitScreenGuy/Ark-Survival-Evolved-Splitscreen/tree/68c410bda5fead19ba09d355e99e3a5843babf92). Copyright (c) 2026 JorgeMayo11789. The original [MIT notice](core/LICENSE) is retained. The original project provided the local split-screen implementation, controller identities, camera and HUD handling, lighting work and world streaming.
 
-Enhanced adds the side-by-side layout and input fixes, per-view cave lighting, separate local transfer storage, the survivor download intro fix, compatibility checks, a bilingual installer, migration support and tests. The project's code is covered by the [MIT license](LICENSE). That license does not apply to third-party assets.
+Enhanced adds the side-by-side layout and input fixes, per-view cave lighting, separate local transfer storage, the survivor download intro fix, compatibility checks, a multilingual installer, migration support and tests. The project's code is covered by the [MIT license](LICENSE). The screenshots show ARK Survival Evolved and the HSF overlay on a local test copy. The code license does not cover the depicted game or other third-party assets.
 
 ## Optional graphics profile
 

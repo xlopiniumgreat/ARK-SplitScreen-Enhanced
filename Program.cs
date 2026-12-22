@@ -59,9 +59,8 @@ namespace ArkSetup
                         case "--accept-hsf":accept=true;break;
                         case "--accept-import":import=true;break;
                         case "--lang":
-                            string language=args[++i].ToLowerInvariant();
-                            if(language!="en" && language!="ru")throw new ArgumentException("--lang en | ru");
-                            I18n.English=language=="en";break;
+                            I18n.Code = args[++i];
+                            break;
                         default:throw new ArgumentException("--game, --action, --packages, --lang, --accept-hsf, --accept-import");
                     }
                 }

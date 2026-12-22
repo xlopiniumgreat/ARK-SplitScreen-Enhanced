@@ -2,11 +2,24 @@
 
 [Русский](README-RU.md) · [Technical guide](TECHNICAL.md) · [Changes](CHANGELOG.md) · [Credits](NOTICE.md) · [Build and test](CONTRIBUTING.md)
 
-Play **ARK: Survival Evolved** together on one Windows PC with two controllers. The host plays on the right, the second survivor on the left. Both players get their own HUD and local ARK Data storage. Choose the base mod or add optional HSF frame generation in the same installer.
+Play **ARK: Survival Evolved** in split screen on one Windows PC with two controllers. The host plays on the right, the second survivor on the left. Both players get their own HUD and local ARK Data storage. Choose the base mod or add optional HSF frame generation in the same installer.
 
-**0.2.0 is a development build.** This repository contains source code. There is no published installer release. [Build from source](#build-from-source) to test it on a copy of the game.
+**Steam Win64 · PreAquatica 358.26 · Local single player without BattlEye**
 
-![English installer showing both profiles on a test copy](docs/setup-en.png)
+Version 0.2.0 is in development. [Build from source](#build-from-source) and test on a copy. There is no published installer release.
+
+![ARK Survival Evolved vertical split screen on PC. Two players at the green obelisk with a Brontosaurus and a Megaloceros. HSF shows 80 FG and 40 BASE.](docs/the-island-split-screen.jpg)
+
+*The Island, green obelisk. P2 looks toward the Brontosaurus on the left. The host can see P2 on the right. This test build joined P2 automatically. In the installer build, use **Menu / Start** on controller two.*
+
+## Player guides
+
+| Getting started | Troubleshooting and saves |
+|---|---|
+| [Play ARK split screen on PC](docs/split-screen-pc.md) | [Black screen in a cave with the HUD still visible](docs/cave-black-screen.md) |
+| [Connect two controllers for local co-op](docs/two-controllers.md) | [Keep moving while the other player opens inventory](docs/inventory-input.md) |
+| [Set up vertical split screen and swap sides](docs/vertical-split-screen.md) | [Transfer both survivors and dinosaurs between maps](docs/character-transfer.md) |
+| [Check HSF frame generation](docs/frame-generation.md) | [Does the mod work with Aquatica?](docs/aquatica-support.md) |
 
 ## Compatibility
 
@@ -27,6 +40,20 @@ Steam public, Epic Games Store, ARK: Survival Ascended and other executables are
 
 Frame generation changes the displayed frame rate. Input and simulation still run at the base rate. Fast camera movement or HUD elements may show visual artifacts. A shared pause still pauses both players.
 
+![English installer showing SplitScreen and SplitScreen + HSF on a test copy](docs/setup-en.png)
+
+Choose the language in the upper-right menu. **English · Русский · 日本語 · 简体中文 · 한국어 · Español · Português (Brasil)**. This selection applies to Setup and its diagnostics. ARK keeps its own language.
+
+## Frame generation in two-player mode
+
+![A cabin on The Island from two different viewpoints. The HSF overlay in the upper left reads 97 FG and 49 BASE.](docs/split-screen-hsf.jpg)
+
+*The counter in the upper left covers the whole screen. BASE is the source rate. FG includes generated frames. The screenshots come from separate sessions on a test copy.*
+
+![Four HSF measurements on an RTX 3070 Ti Laptop averaged 41.9 real and 83.8 displayed frames per second](docs/hsf-fps.svg)
+
+These are four samples from one 1080p run with generation active. They describe two rates measured at the same time. See [timing measurements, test conditions and limits](docs/frame-generation.md) or [download the five readings including the preceding inactive sample](docs/hsf-samples.csv).
+
 ## Build from source
 
 Install Visual Studio C++ x64 Build Tools with the Windows SDK, .NET Framework 4.8 and Python 3.8+. From a PowerShell prompt in a clean checkout, run
@@ -41,7 +68,7 @@ The installer is `out\ARK-SplitScreen-Setup.exe`. ZIP files and checksums go to 
 ## First game
 
 1. Close ARK and HSF. Back up the entire `ShooterGame\Saved` folder. Start with a separate copy. Setup backs up the files it changes, excluding your world and survivor data.
-2. Open the installer. Switch between **EN** and **RU** in the header. Check the proposed path carefully or select **Browse** and choose your test copy. Select **Check**.
+2. Open the installer and choose a language in the header. Check the proposed path carefully or select **Browse** and choose your test copy. Select **Check**.
 3. Pick a profile and select **Install**. HSF users can download the pinned components or select a local folder containing the [three original packages](#optional-graphics-packages).
 4. Launch ARK without BattlEye, enter single player and load a map. Once the host has spawned, press **Menu / Start** on the second player's controller.
 5. If the controllers are reversed, close ARK and set `SwapGamepads=0` in `ShooterGame\Binaries\Win64\ArkSplitscreen.ini`. Confirm assignments on the copy.
@@ -72,6 +99,10 @@ Setup retrieves the files over HTTPS from the original sources and checks sizes 
 | `iMMERSE.zip` | [iMMERSE at f57d3afa](https://codeload.github.com/martymcmodding/iMMERSE/zip/f57d3afa1ebe5d1fd6152d4f6fb9a2e75bd1d1cb) · save under the filename shown |
 
 HSF uses `hsf-dlssg-helper64.exe` on Direct3D 11. Read the [HSF guide](https://github.com/Capt-Hunter/HSF/blob/v0.13/docs/user-guide.md) and [third-party terms](NOTICE.md) before installing. HSF is licensed for noncommercial use.
+
+## Citing this project
+
+Use the [citation file](CITATION.cff) and link the commit you tested. For performance claims, include the [GPU, resolution, sample count and measurements](docs/frame-generation.md). For controller or transfer instructions, link the relevant [player guide](#player-guides).
 
 ## Acknowledgements
 

@@ -11,6 +11,8 @@ try {
     $null=New-Item -ItemType Directory -Force -Path 'out'
     $common=@('/nologo','/langversion:5','/optimize+','/platform:x64','/warnaserror+','/codepage:65001')
     if($Tests){
+        & python -B 'tests\check_locales.py'
+        if($LASTEXITCODE){throw 'Localization checks failed'}
         & $compiler @common '/out:out\EngineIniTests.exe' 'EngineIni.cs' 'tests\EngineIniTests.cs'
         if($LASTEXITCODE){throw 'Test build failed'}
         & '.\out\EngineIniTests.exe'
@@ -22,6 +24,9 @@ try {
         '/resource:core\LICENSE,SplitScreen-LICENSE.txt','/resource:assets\graphics.tsv,graphics.tsv',
         '/resource:assets\ReShade-LICENSE.md,ReShade-LICENSE.md','/resource:assets\ReShade.ini,ReShade.ini',
         '/resource:assets\ReShadePreset.ini,ReShadePreset.ini')
+    foreach($code in 'en','ja','zh-Hans','ko','es','pt-BR'){
+        $options+="/resource:locales\$code.tsv,locales.$code.tsv"
+    }
     if(Test-Path -LiteralPath 'assets\setup.ico'){$options+='/win32icon:assets\setup.ico'}
     $files=@('Program.cs','Engine.cs','Disk.cs','EngineIni.cs','Graphics.cs','SetupWindow.cs','I18n.cs','Migration.cs','Diagnostics.cs')
     & $compiler @common @options @files

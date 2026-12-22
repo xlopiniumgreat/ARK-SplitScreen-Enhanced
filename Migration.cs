@@ -27,8 +27,7 @@ namespace ArkSetup
             r.Input=Disk.Read(Disk.PathIn(home,Bin+Dll),Limit);
             r.ManualDll=Hash(r.Input);
             if(KnownManual(r.ManualDll)==null)
-                throw new InvalidDataException(I18n.T("XInput отсутствует или DLL неизвестна. Импорт и перезапись заблокированы.",
-                    "XInput is missing or unknown. Import and replacement are blocked."));
+                throw new InvalidDataException("XInput отсутствует или DLL неизвестна. Импорт и перезапись заблокированы.");
             r.Preset=Disk.Read(Disk.PathIn(home,Bin+Settings),Limit);
             r.ManualIni=Hash(r.Preset);
             ImportedPreset(r.Preset);
@@ -39,8 +38,7 @@ namespace ArkSetup
         internal static byte[] ImportedPreset(byte[] raw)
         {
             if(raw==null)return Resource(Settings);
-            string invalid=I18n.T("Проверить [Settings] не удалось. Нужен один раздел и SeparateTransferProfiles=1.",
-                "Check the preset. It needs one [Settings] section and SeparateTransferProfiles=1.");
+            string invalid="Проверить [Settings] не удалось. Нужен один раздел и SeparateTransferProfiles=1.";
             Encoding enc;
             int bom;
             if(raw.Length>=2 && raw[0]==255 && raw[1]==254){enc=new UnicodeEncoding(false,true,true);bom=2;}

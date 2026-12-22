@@ -21,9 +21,40 @@ namespace ArkSetup
             catch(InvalidDataException) { passed++;return; }
             throw new Exception("Unsafe preset accepted.");
         }
+        static void Languages()
+        {
+            string[] aliases={"en-US","ru-RU","ja-JP","zh","ko-KR","es-MX","pt"};
+            Check(I18n.Names.Length==I18n.Codes.Length && I18n.Codes.Length==aliases.Length,"Language menu");
+            for(int i=0;i<aliases.Length;i++)
+            {
+                I18n.Code=aliases[i];
+                string code=I18n.Codes[i];
+                Check(I18n.Code==code,"Alias "+aliases[i]);
+                I18n.Code=code.ToUpperInvariant();
+                Check(I18n.Code==code,"Language code "+code);
+                var heading=I18n.T("Язык","Language");
+                Check(heading==new[]{"Language","Язык","言語","语言","언어","Idioma","Idioma"}[i],"Heading "+code);
+                Check(I18n.T("  Язык\r\n","  Language\r\n")=="  "+heading+"\r\n","Formatting "+code);
+                string file=@"D:\Мир $1\setup.ini";
+                string error=I18n.Message("Изменения отменены. Не совпала контрольная сумма SHA-256 для "+file);
+                Check(error.EndsWith(file,StringComparison.Ordinal) && error.Contains("SHA-256"),"File "+code);
+                string report=I18n.Message("Проверены файлы профиля (58) и bUseSplitscreen.\r\n\r\n"+
+                    "HSF.log · 04:11:45 · генерация ×2.00 · 48.1 → 96.3 кадр/с.");
+                Check(new[]{"58","bUseSplitscreen","\r\n\r\n","04:11:45","2.00","48.1","96.3"}.All(report.Contains)
+                    && !report.Contains("$") && I18n.Message(report)==report,"Verification "+code);
+                Check(code=="ru" || (!report.Contains("Проверены") && !report.Contains("генерация") &&
+                    !error.Contains("Изменения") && !error.Contains("Не совпала")),"Translation "+code);
+                string backup=@"ShooterGame\ARK-SplitScreen-Backup\20000101-123456-abc12345";
+                Check(I18n.Message("Мод удалён. Копия изменений в "+backup).EndsWith(backup,StringComparison.Ordinal),"Backup "+code);
+                Check(I18n.Message("Нет файла "+file+". Повторите установку этого профиля.").Contains(file),"Template "+code);
+            }
+            try { I18n.Code="xx"; throw new Exception("Invalid language"); }
+            catch(ArgumentException) { Check(I18n.Code=="pt-BR","Language changed after error"); }
+        }
         public static void Main()
         {
-            I18n.English=true;
+            Languages();
+            I18n.Code="en";
             var clean=Engine.ImportedPreset(null);
             Check(clean.Length>0,"No preset");
             Check(clean.SequenceEqual(Engine.ImportedPreset(clean)),"Idempotent preset");
@@ -52,7 +83,7 @@ namespace ArkSetup
             Check(!Engine.CameraReport(start+join+"[1] 1 local player(s)").Contains("Both viewports"),"Stale join");
             Check(!Engine.CameraReport(start+join+"ClientGuard: unsupported").Contains("Both viewports"),"Wrong build");
             Check(!I18n.Message("Проверено").Contains("Проверено"),"EN message");
-            I18n.English=false;
+            I18n.Code="ru";
             Check(I18n.Message("Проверено")=="Проверено","RU message");
             Check(GraphicsPack.Hashes().Count==53,"Graphics manifest");
             Console.WriteLine("PASS {0} offline setup checks",passed);

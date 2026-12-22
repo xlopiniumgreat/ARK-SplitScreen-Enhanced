@@ -2,7 +2,8 @@
 
 ## 0.2.0 · development build
 
-- Switch between English and Russian without losing the selected folder and profile.
+- Choose English, Russian, Japanese, Simplified Chinese, Korean, Spanish or Brazilian Portuguese in the installer and CLI. Keep the selected folder and profile when switching languages.
+- Add player guides, two split-screen screenshots and HSF measurements with downloadable data.
 - Detect the supported Steam Win64 executable by size and SHA-256. Block unknown clients and check the loaded image before activating the core.
 - Upgrade a recognized 0.1.0 installation while retaining preferences, the original Engine.ini baseline and the existing profile.
 - Import known manual installations with consent. Back up the original DLL and preset and restore them when the managed installation is removed.

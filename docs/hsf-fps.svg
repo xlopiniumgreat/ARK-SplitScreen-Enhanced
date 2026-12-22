@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="590" viewBox="0 0 1024 590" role="img" aria-labelledby="title description" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title id="title">Frame rate with HSF ×2 on The Island</title>
+  <desc id="description">Four samples with frame generation active across both views. The HSF presenter averaged 41.9 real and 83.8 shown frames per second. Each pair uses the same zero-based scale. Elapsed time starts at the preceding sample with frame generation off.</desc>
+  <rect width="1024" height="590" rx="18" fill="#0e1620"/>
+  <path d="M18 0H1006Q1024 0 1024 18V112H0V18Q0 0 18 0" fill="#16222f"/>
+  <g fill="#a7bbc9" font-size="17" font-weight="bold" letter-spacing="1.3">
+    <text x="36" y="37">THE ISLAND  /  TWO LOCAL VIEWS</text>
+    <text x="986" y="37" text-anchor="end">MEAN FPS  /  4 ACTIVE SAMPLES</text>
+  </g>
+  <g font-size="36" font-weight="bold">
+    <text x="34" y="84" fill="#f0f7fb">Frame rate with HSF ×2</text>
+    <text x="778" y="84" fill="#ffca77" text-anchor="end">41.9</text>
+    <path d="M803 71H860L848 59M860 71L848 83" fill="none" stroke="#a7bbc9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="986" y="84" fill="#53e6ca" text-anchor="end">83.8</text>
+  </g>
+  <g font-size="19" fill="#f0f7fb">
+    <rect x="36" y="137" width="27" height="13" rx="3" fill="#ffca77"/>
+    <text x="74" y="151">Real FPS</text>
+    <rect x="188" y="137" width="27" height="13" rx="3" fill="#53e6ca"/>
+    <text x="226" y="151">Shown FPS</text>
+    <text x="986" y="151" fill="#a7bbc9" text-anchor="end">RTX 3070 Ti Laptop · 1920 × 1080 · Direct3D 11</text>
+  </g>
+  <g fill="#a7bbc9" font-size="18" text-anchor="middle">
+    <text x="70" y="198">Elapsed</text>
+    <text x="144" y="198">0</text>
+    <text x="309" y="198">25</text>
+    <text x="474" y="198">50</text>
+    <text x="639" y="198">75</text>
+    <text x="804" y="198">100</text>
+    <text x="932" y="198">Shown − real</text>
+  </g>
+  <path d="M144 211V519M309 211V519M474 211V519M639 211V519M804 211V519M858 177V519" stroke="#334858" stroke-width="1.3"/>
+  <path d="M36 287H986M36 365H986M36 443H986" stroke="#243442"/>
+  <!-- Both bars begin at x=144. Each frame per second spans 6.6 units. -->
+  <g font-size="21" font-weight="bold">
+    <g transform="translate(0 248)">
+      <text x="70" y="7" text-anchor="middle" fill="#f0f7fb" font-weight="normal">10.1 s</text>
+      <rect x="144" y="-24" width="317.46" height="19" rx="4" fill="#ffca77"/>
+      <rect x="470.46" y="-25" width="51" height="22" fill="#0e1620"/>
+      <text x="473.46" y="-7" fill="#ffca77">48.1</text>
+      <rect x="144" y="5" width="635.58" height="19" rx="4" fill="#53e6ca"/>
+      <rect x="788.58" y="4" width="51" height="22" fill="#0e1620"/>
+      <text x="791.58" y="22" fill="#53e6ca">96.3</text>
+      <text x="932" y="7" text-anchor="middle" fill="#f0f7fb">+48.2</text>
+    </g>
+    <g transform="translate(0 326)">
+      <text x="70" y="7" text-anchor="middle" fill="#f0f7fb" font-weight="normal">20.2 s</text>
+      <rect x="144" y="-24" width="252.78" height="19" rx="4" fill="#ffca77"/>
+      <rect x="405.78" y="-25" width="51" height="22" fill="#0e1620"/>
+      <text x="408.78" y="-7" fill="#ffca77">38.3</text>
+      <rect x="144" y="5" width="505.56" height="19" rx="4" fill="#53e6ca"/>
+      <rect x="658.56" y="4" width="51" height="22" fill="#0e1620"/>
+      <text x="661.56" y="22" fill="#53e6ca">76.6</text>
+      <text x="932" y="7" text-anchor="middle" fill="#f0f7fb">+38.3</text>
+    </g>
+    <g transform="translate(0 404)">
+      <text x="70" y="7" text-anchor="middle" fill="#f0f7fb" font-weight="normal">30.3 s</text>
+      <rect x="144" y="-24" width="275.22" height="19" rx="4" fill="#ffca77"/>
+      <rect x="428.22" y="-25" width="51" height="22" fill="#0e1620"/>
+      <text x="431.22" y="-7" fill="#ffca77">41.7</text>
+      <rect x="144" y="5" width="551.10" height="19" rx="4" fill="#53e6ca"/>
+      <rect x="704.10" y="4" width="51" height="22" fill="#0e1620"/>
+      <text x="707.10" y="22" fill="#53e6ca">83.5</text>
+      <text x="932" y="7" text-anchor="middle" fill="#f0f7fb">+41.8</text>
+    </g>
+    <g transform="translate(0 482)">
+      <text x="70" y="7" text-anchor="middle" fill="#f0f7fb" font-weight="normal">40.4 s</text>
+      <rect x="144" y="-24" width="260.70" height="19" rx="4" fill="#ffca77"/>
+      <rect x="413.70" y="-25" width="51" height="22" fill="#0e1620"/>
+      <text x="416.70" y="-7" fill="#ffca77">39.5</text>
+      <rect x="144" y="5" width="520.74" height="19" rx="4" fill="#53e6ca"/>
+      <rect x="673.74" y="4" width="51" height="22" fill="#0e1620"/>
+      <text x="676.74" y="22" fill="#53e6ca">78.9</text>
+      <text x="932" y="7" text-anchor="middle" fill="#f0f7fb">+39.4</text>
+    </g>
+  </g>
+  <path d="M36 537H986" stroke="#334858"/>
+  <text x="36" y="570" font-size="18" fill="#a7bbc9">Time starts at the first two-player sample. Only the four samples with frame generation active are shown.</text>
+</svg>

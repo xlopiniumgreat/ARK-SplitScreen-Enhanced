@@ -1,0 +1,222 @@
+001	Local play with NVIDIA RTX frame generation
+002	Two views and independent controls without installing graphics add-ons
+003	Two views and frame generation
+004	Two views and independent controls
+005	Requires an NVIDIA RTX GPU
+006	Adds no graphics components
+007	Local play only
+008	Launch without BattlEye
+009	ARK folder
+010	Browse…
+011	Check
+012	Installation profile
+013	HSF requirements and files
+014	Diagnostics
+015	Show a report for the selected folder.
+016	Verify files
+017	Remove
+018	Close
+019	Game not checked
+020	Check incomplete
+021	Select your ARK folder or paste the path to ShooterGame.exe, then choose Check.
+022	Manual installation
+023	Installed  ·
+024	Close ARK before installing.
+025	Import
+026	Manage this SplitScreen installation with Setup.
+027	Only SplitScreen will be imported. Any separate HSF installation will be left intact.
+028	Removing the mod through Setup will restore your original manual installation.
+029	Update
+030	Repair
+031	Switch profile
+032	Install
+033	Check this installation and restore missing files.
+034	Direct3D 11 requires windowed mode. Frame generation is experimental on RTX 20 and 30 series GPUs.
+035	Switching to the base profile
+036	Setup will remove the graphics components it installed for this profile and back up your settings.
+037	Setup will back up files before replacing them and enable split-screen play.
+038	No NVIDIA RTX GPU detected. Only SplitScreen is available on this PC.
+039	Worlds, survivors and obelisk data will stay in place.
+040	Choose the ARK, ShooterGame or Win64 folder
+041	Checking game…
+042	Detecting game version and graphics card…
+043	Could not check this folder.
+044	Close ARK. You will be asked to confirm the import.
+045	Installation is unavailable for this game client.
+046	Version 0.2.0 is available. Update the installed profile or switch to another one.
+047	Switch profiles or check the installed files.
+048	Check the game path and try again.
+049	Could not check the game
+050	Import SplitScreen?
+051	Setup will back up the manual installation and manage SplitScreen only.
+052	HSF will not be installed. If you added HSF separately, its files will be left intact.
+053	Switch to SplitScreen?
+054	Setup will remove the HSF components it installed. SplitScreen will stay enabled.
+055	Your settings will be backed up. Survivors and player two's data will be preserved.
+056	Uninstall and restore the original files?
+057	Before removing the mod, download all uploaded survivors and creatures to a map and retrieve your items from the obelisk.
+058	Player two's data will be preserved. You may lose access to their separate storage without the mod.
+059	Setup will restore the original files and settings, including any imported manual installation.
+060	Uninstall
+061	Diagnostics complete
+062	Verification complete
+063	Removal complete
+064	Import complete
+065	$1 is ready
+066	Preparing…
+067	Operation incomplete
+068	Launch ARK without BattlEye and choose Single Player. Once the host spawns, press Menu or Start on the second controller.
+069	Diagnostic report
+070	Copy report
+071	Copied
+072	Press Ctrl+C
+073	Cancel
+074	Open this link in your browser
+075	Frame generation requires three third-party components.
+076	HSF 0.13 by Capt-Hunter, ReShade 6.8 Full Add-On and iMMERSE LaunchPad.
+077	Use windowed or borderless mode with Direct3D 11. HSF uses hsf-dlssg-helper64.exe to display generated frames.
+078	Local play without BattlEye only. Experimental on RTX 20 and 30 series GPUs.
+079	HSF is for non-commercial use only. The Full Add-On build of ReShade is unsigned. Review the licenses and download sources before installing these components.
+080	HSF license
+081	iMMERSE license
+082	File source
+083	Choose folder…
+084	Select a folder with HSF-0.13.zip, iMMERSE.zip and ReShade_Setup_6.8.0_Addon.exe
+085	Use internet
+086	Save selection
+087	Download from official websites
+088	Leave HSF-0.13.zip, iMMERSE.zip and ReShade_Setup_6.8.0_Addon.exe as is.
+089	Setup will verify their checksums.
+090	Setup will download the files via HTTPS and verify their checksums.
+091	If you already have the files, select their folder.
+092	Agree and install
+093	Agree, download and install
+094	· connect two controllers
+095	unavailable
+096	No recent camera data.
+097	Both viewports were recorded on the last launch.
+098	Last recorded player count is one. Press Menu or Start to join as P2.
+099	Two viewports have not been confirmed yet.
+100	Running read-only checks
+101	manual
+102	not installed
+103	Profile ·
+104	File check ·
+105	Checking graphics and logs
+106	HSF / DXGI · unmanaged files detected.
+107	HSF · not installed by setup.
+108	HSF requires an NVIDIA RTX GPU.
+109	Log is busy.
+110	Cannot access the log.
+111	After Alt+Tab, switch back to ARK and check 2× in the active window.
+112	Done
+113	Use --accept-import to confirm the manual installation import.
+114	XInput is missing or unknown. Import and replacement are blocked.
+115	Check the preset. It needs one [Settings] section and SeparateTransferProfiles=1.
+116	Manual installation backup did not pass validation.
+117	Import with backup is available. Third-party graphics files will stay in place.
+118	Update available from 0.1.0 to 0.2.0.
+119	This installation is already managed.
+120	Restored the original manual installation.
+121	SplitScreen imported. Existing graphics files were left in place.
+122	Updated to 0.2.0.
+123	Language
+124	Rollback incomplete. Do not start the game. Backup:
+125	Backup saved in
+126	Select a setup language
+127	No game selected
+128	Unknown
+129	Could not identify the graphics card
+130	Game folder not found.
+131	Select the ARK, ShooterGame or Win64 folder, or ShooterGame.exe.
+132	Game assets or ShooterGame.uproject are missing.
+133	The Epic Games version is not supported yet.
+134	Unrecognized game version. Only Steam Win64 PreAquatica 358.26 is supported.
+135	An operation was interrupted. Do not start the game. Check ARK-SplitScreen-Backup and unfinished.txt.
+136	This installation is incompatible or damaged. Use the original installer.
+137	The Engine.ini backup failed verification.
+138	Select a game folder to check.
+139	Unrecognized game version
+140	Copy · 358.26
+141	Game verified. The mod is not installed.
+142	SplitScreen is installed.
+143	SplitScreen + HSF is installed.
+144	Third-party add-ons detected. HSF requires a clean ReShade configuration.
+145	Check SeparateTransferProfiles in ArkSplitscreen.ini. Transfers are unsafe when profile isolation is off.
+146	No HSF samples yet. Open a world in borderless windowed mode, keep the game in focus for a minute and check again.
+147	HSF log unavailable. Could not verify frame generation.
+148	Access to HSF.log denied. Could not verify frame generation.
+149	Another installation is already running.
+150	Unknown operation.
+151	Checking SHA-256 hashes and game status
+152	Setup has not installed anything here yet.
+153	No supported NVIDIA RTX GPU detected. SplitScreen alone is available.
+154	Game files changed. Run setup again.
+155	Split-screen is disabled in Engine.ini. Run setup again.
+156	Verified
+157	Checking component compatibility
+158	Rechecking files
+159	The configuration changed during installation.
+160	Files and settings are already up to date.
+161	Select your ARK folder.
+162	Choose an absolute path on a local drive.
+163	You can install only on a local drive.
+164	Select the ARK folder instead of the drive root.
+165	Path too long. Choose a shorter path to the game.
+166	Invalid package path.
+167	The path points outside the target folder.
+168	Insufficient disk space for a safe installation.
+169	The transaction folder already exists.
+170	Preparing files and backup
+171	Invalid path length in the graphics package.
+172	Invalid path in the graphics package.
+173	The HSF checksum list is damaged.
+174	The HSF file list is incomplete.
+175	The download ended before the entire file was received.
+176	The file is larger than expected.
+177	Blocked a redirect to an unapproved address.
+178	Invalid download redirect.
+179	Unknown iMMERSE version.
+180	Invalid directory entry in the archive.
+181	Verifying HSF, ReShade and LaunchPad files
+182	All graphics profile files verified
+183	Specify --game followed by the full path.
+184	Read the HSF terms and specify --accept-hsf.
+185	Mod removed.
+186	SplitScreen + HSF installed.
+187	SplitScreen installed.
+188	Changes rolled back.
+189	Missing setup resource:
+190	Package verification failed for
+191	Link detected in the installation path:
+192	Expected a file but found a folder:
+193	Unexpected file size for
+194	Name conflict:
+195	Duplicate operation for
+196	File changed during verification:
+197	Failed to write
+198	Applying changes ·
+199	Final verification failed for
+200	Invalid response or incorrect file size for
+201	Download timed out for
+202	Too many redirects while downloading
+203	Downloading
+204	Verifying
+205	The selected folder must contain a regular file named
+206	Incorrect file size for
+207	SHA-256 mismatch for
+208	Too many files in
+209	Duplicate or invalid entry name in
+210	Unexpected file or file size in
+211	Could not verify
+212	A value is required for
+213	Close ARK and HSF before installing ($1).
+214	Check for a graphics mod conflict with $1. HSF installation stopped.
+215	Unmanaged file found ($1). No files were overwritten. Choose a clean copy or resolve the conflict manually.
+216	File modified ($1). Setup stopped to protect your changes.
+217	Missing file ($1). Reinstall this profile.
+218	Could not download $1 from $2. Check your connection or select local files.
+219	Verified $1 profile files and bUseSplitscreen.
+220	Recent HSF.log entries do not confirm frame generation. Last sample at $1. Keep ARK in focus and check the HSF tab in ReShade.
+221	HSF.log · $1 · frame generation ×$2 · $3 → $4 FPS.
+222	HSF.log · $1 · frame generation ×$2 · $3 → $4 FPS. Frame generation was off in the latest sample.

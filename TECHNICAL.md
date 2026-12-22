@@ -87,7 +87,11 @@ If Engine.ini is unchanged since Setup enabled split-screen, removal restores th
 
 ## CLI and diagnostics
 
-Supply an absolute `--game` path to the ARK root, `ShooterGame`, its `Binaries\Win64` folder or `ShooterGame.exe`. Omitting `--action` opens the GUI. Set `--lang en` or `--lang ru` to override the Windows UI language. Russian is selected for a Russian UI and English otherwise.
+Supply an absolute `--game` path to the ARK root, `ShooterGame`, its `Binaries\Win64` folder or `ShooterGame.exe`. Omitting `--action` opens the GUI.
+
+Setup matches the Windows UI language and falls back to English. Override it with `--lang en`, `ru`, `ja`, `zh-Hans`, `ko`, `es` or `pt-BR`. The short forms `zh` and `pt` select Simplified Chinese and Brazilian Portuguese. Spanish uses neutral wording. The menu changes the current session without rescanning the folder or changing the profile. Windows dialogs and system error details may use the OS language. This setting leaves the game and third-party overlays unchanged.
+
+English and Russian strings live in the source. [I18n.cs](I18n.cs) looks up the other five translations by matching English keys in the embedded [catalogs](locales). [The localization test](tests/check_locales.py) checks coverage, row numbers and placeholders. Reuse the installer that created an existing managed installation. Even a rebuild of the same version can produce a different native DLL hash.
 
 | CLI arguments | Effect |
 |---|---|

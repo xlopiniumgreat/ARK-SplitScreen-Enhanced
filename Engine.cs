@@ -136,7 +136,7 @@ namespace ArkSetup
                     r.Preset=Disk.Read(Disk.PathIn(home,r.OriginalFile("settings")),Limit);
                     if(Hash(r.Input)!=r.ManualDll || Hash(r.Preset)!=r.ManualIni ||
                         (r.Input==null ? r.Preset!=null : KnownManual(r.ManualDll)==null))
-                        throw new InvalidDataException(I18n.T("Повреждена резервная копия ручной установки.","Manual installation backup did not pass validation."));
+                        throw new InvalidDataException("Повреждена резервная копия ручной установки.");
                 }
                 return r;
             }
@@ -161,11 +161,11 @@ namespace ArkSetup
                 {
                     ReadManual(home,r);
                     scan.Manual=true;scan.Supported=true;scan.Version=KnownManual(r.ManualDll);
-                    scan.Hint=I18n.T("Доступен импорт с резервной копией. Сторонняя графика сохранится.","Import with backup is available. Third-party graphics files will stay in place.");
+                    scan.Hint="Доступен импорт с резервной копией. Сторонняя графика сохранится.";
                     return scan;
                 }
                 scan.Supported=true;
-                scan.Hint= r.Legacy?I18n.T("Доступно обновление 0.1.0 → 0.2.0.","Update available from 0.1.0 to 0.2.0."):
+                scan.Hint= r.Legacy?"Доступно обновление 0.1.0 → 0.2.0.":
                   r.Mode=="none"?"Клиент проверен. Мод не установлен.":(r.Mode=="split"?"Установлен SplitScreen.":"Установлен SplitScreen + HSF.");
             }catch(Exception e){scan.Hint=e.Message;}
             return scan;
