@@ -1,13 +1,13 @@
-# ARK split-screen cave fix for a black screen with a visible HUD
+# How to fix a black screen in ARK split-screen caves
 
-On **Steam Win64 `preaquatica` 358.26**, ARK SplitScreen Enhanced includes a fix for a black game world behind a visible HUD when one or both players enter a cave on The Island. Both installation profiles include it. HSF is optional.
+A reflection pass can erase the world image shared by both cameras while leaving the HUD visible. **ARK SplitScreen Enhanced** on **Steam Win64 `preaquatica` 358.26** handles reflections separately for each view on The Island and Extinction. Both profiles include this fix.
 
-A reflection pass can clear the image shared by both cameras. The mod changes how each view handles reflections. On The Island, it also keeps daylight available while one player is outside and adjusts exposure for the camera underground. Extinction gets only the reflection change. Other maps are outside the scope of this fix.
+Only The Island gets the additional daylight and cave exposure adjustments. The [lighting code](../core/src/CaveLighting.inc) covers these two maps in local two-player sessions.
 
 ## Check the cave entrance
 
 1. Close ARK, back up `ShooterGame\Saved` and use a test copy. Follow the [PC setup guide](split-screen-pc.md) for two local players.
-2. Check the existing entries under `[Settings]` in `ShooterGame\Binaries\Win64\ArkSplitscreen.ini`. Imported configurations may retain older values. The supplied defaults are
+2. Compare the entries under `[Settings]` in `ShooterGame\Binaries\Win64\ArkSplitscreen.ini` with the defaults below. Keep `FixCaveReflections=1` to enable the entire cave fix. An imported preset may retain older values.
 
    ```ini
    FixCaveReflections=1
@@ -15,10 +15,21 @@ A reflection pass can clear the image shared by both cameras. The mod changes ho
    CaveExposureBias=2.0
    ```
 
-3. Start single player without BattlEye. In daylight, leave P2 outside and walk P1 into the cave. Have P2 join, then send P1 back outside. Check both views at each transition.
+3. Start Single Player without BattlEye and [join with P2](two-controllers.md). In daylight, start outside together. Send P1 into the cave, then P2. Bring P1 outside first and compare both views at every step.
 
-## If one view still goes black
+## Read the cave log on The Island
 
-Look for `CaveLighting` in `ArkSplitscreen.log` beside the INI. On The Island, `cave P1=1 P2=0` means the mod detected only P1 underground. Report the map, entrance, affected side and which player entered first. **Diagnostics** can confirm two views were recorded. It cannot confirm what appeared on screen.
+Open `ArkSplitscreen.log` beside the INI. Find the latest `CaveLighting: cave` entry. The first pair of flags records cave detection for each camera. Use player numbers even if you [swapped sides](vertical-split-screen.md).
 
-The [offline tests](../core/tests/cave_test.cpp) check reflection flags and exposure values using simulated views. The [0.2.0 test run](../TEST-RU.md) did not include a cave walkthrough. See the [lighting code](../core/src/CaveLighting.inc) and [project guide](../README.md).
+| Log fragment | What to check on screen |
+|---|---|
+| `cave P1=0 P2=0` | Neither camera is detected underground. If a player is inside, note the entrance. |
+| `cave P1=1 P2=0` | P1 should see the cave and P2 should retain daylight. |
+| `cave P1=1 P2=1` | Both cameras should show the cave. Check each view separately. |
+| `cave P1=0 P2=1` | P1 should retain daylight and P2 should see the cave. |
+
+In the second pair, `IBL-driven SSR replaced`, a `1` marks a view where the mod changed the reflection pass. The log updates when either pair changes. **Diagnostics** can confirm recorded cameras but cannot judge image quality.
+
+The [offline tests](../core/tests/cave_test.cpp) simulate reflections and exposure. The [0.2.0 test run](../TEST-RU.md) did not include a cave walkthrough.
+
+[All player guides](README.md)

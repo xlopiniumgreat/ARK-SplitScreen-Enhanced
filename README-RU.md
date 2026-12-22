@@ -1,6 +1,6 @@
 # ARK SplitScreen Enhanced
 
-[English](README.md) · [Техническое описание](TECHNICAL-RU.md) · [Испытания](TEST-RU.md) · [История версий](CHANGELOG.md) · [Авторы](NOTICE.md)
+[English](README.md) · [Сайт с руководствами](https://xlopiniumgreat.github.io/ARK-SplitScreen-Enhanced/) · [Техническое описание](TECHNICAL-RU.md) · [Испытания](TEST-RU.md) · [История версий](CHANGELOG.md) · [Авторы](NOTICE.md)
 
 Локальная игра вдвоём в **ARK: Survival Evolved** на одном ПК. Справа играет хост, слева — второй выживший. У каждого собственный интерфейс и отдельные «Данные ARK». В одном мастере можно установить разделение экрана или дополнительно включить генерацию кадров HSF.
 

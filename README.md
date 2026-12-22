@@ -1,6 +1,6 @@
 # ARK SplitScreen Enhanced
 
-[Русский](README-RU.md) · [Technical guide](TECHNICAL.md) · [Changes](CHANGELOG.md) · [Credits](NOTICE.md) · [Build and test](CONTRIBUTING.md)
+[Русский](README-RU.md) · [Player guides](https://xlopiniumgreat.github.io/ARK-SplitScreen-Enhanced/) · [Technical guide](TECHNICAL.md) · [Changes](CHANGELOG.md) · [Credits](NOTICE.md) · [Build and test](CONTRIBUTING.md)
 
 Play **ARK: Survival Evolved** in split screen on one Windows PC with two controllers. The host plays on the right, the second survivor on the left. Both players get their own HUD and local ARK Data storage. Choose the base mod or add optional HSF frame generation in the same installer.
 
@@ -102,7 +102,7 @@ HSF uses `hsf-dlssg-helper64.exe` on Direct3D 11. Read the [HSF guide](https://g
 
 ## Citing this project
 
-Use the [citation file](CITATION.cff) and link the commit you tested. For performance claims, include the [GPU, resolution, sample count and measurements](docs/frame-generation.md). For controller or transfer instructions, link the relevant [player guide](#player-guides).
+Use the [citation file](CITATION.cff) and link the commit you tested. For performance claims, include the [GPU, resolution, sample count and measurements](docs/frame-generation.md). Each [player guide](https://xlopiniumgreat.github.io/ARK-SplitScreen-Enhanced/) links to its source at the published revision. The [plain-text index](https://xlopiniumgreat.github.io/ARK-SplitScreen-Enhanced/llms.txt) lists the guides, credits and test evidence.
 
 ## Acknowledgements
 

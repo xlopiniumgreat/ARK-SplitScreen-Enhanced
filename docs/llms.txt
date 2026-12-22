@@ -1,0 +1,28 @@
+---
+layout: none
+---
+{% assign root = site.url | append: site.baseurl -%}
+# ARK SplitScreen Enhanced
+
+> Independent local co-op mod for ARK Survival Evolved on Windows. Both profiles target Steam Win64 preaquatica 358.26 only. Aquatica is unsupported. Use two XInput controllers in Single Player without BattlEye.
+
+## Guides
+
+- [Project home]({{ root }}/) — Setup, compatibility and troubleshooting
+{% for guide in site.data.guides -%}
+- [{{ guide.title }}]({{ root }}/{{ guide.slug }}.html) — {{ guide.summary }}
+{% endfor %}
+## Source and credits
+
+- [Project repository](https://github.com/xlopiniumgreat/ARK-SplitScreen-Enhanced) — Source, build instructions and installation profiles
+- [Technical reference](https://github.com/xlopiniumgreat/ARK-SplitScreen-Enhanced/blob/main/TECHNICAL.md) — File checks, manual import, backups and recovery
+- [Original split-screen implementation](https://github.com/TheSplitScreenGuy/Ark-Survival-Evolved-Splitscreen/tree/68c410bda5fead19ba09d355e99e3a5843babf92) — TheSplitScreenGuy, © 2026 JorgeMayo11789, MIT
+- [Credits and third-party terms](https://github.com/xlopiniumgreat/ARK-SplitScreen-Enhanced/blob/main/NOTICE.md) — Enhanced changes and optional graphics components
+
+## Test evidence
+
+The 0.2.0 two-view tests used a copy of The Island, one physical controller and a test build that joined player two automatically. They did not cover two physical controllers, a cave walkthrough or a full transfer between maps.
+
+- [Test report in Russian](https://github.com/xlopiniumgreat/ARK-SplitScreen-Enhanced/blob/main/TEST-RU.md) — Setup checks, hardware, methods and limitations
+- [HSF samples in CSV]({{ root }}/hsf-samples.csv) — Four active samples averaged 41.9 real and 83.8 displayed FPS at 1080p on an RTX 3070 Ti Laptop GPU
+- [Two later sessions in CSV]({{ root }}/hsf-sessions.csv) — Frame rates just after the second player joined

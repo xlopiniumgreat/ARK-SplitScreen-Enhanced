@@ -1,6 +1,8 @@
-# HSF frame generation in split screen
+# How to check HSF frame generation in ARK split screen
 
-[Setup guide](../README.md) · [Five log samples (CSV)](hsf-samples.csv) · [Test notes in Russian](../TEST-RU.md)
+In **ARK SplitScreen Enhanced** on Steam Win64 `preaquatica` 358.26, choose **SplitScreen + HSF** and keep the game in focus. Press **Ctrl + Home** to open ReShade and look for **GENERATING** in the HSF tab. Both players share the same frame rate.
+
+[Setup guide](split-screen-pc.md) · [Five log samples (CSV)](hsf-samples.csv) · [Test notes in Russian](../TEST-RU.md) · [All player guides](README.md)
 
 On The Island, HSF reported **41.9 real FPS and 83.8 shown FPS** on average across four consecutive samples with both views and frame generation active. Both rates describe the full image shared by the two players. Generated frames can smooth motion while input and simulation continue at the base rate.
 

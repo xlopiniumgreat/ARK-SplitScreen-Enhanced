@@ -6,6 +6,7 @@ authors:
   - name: "ARK SplitScreen Enhanced contributors"
     website: "https://github.com/xlopiniumgreat/ARK-SplitScreen-Enhanced"
 repository-code: "https://github.com/xlopiniumgreat/ARK-SplitScreen-Enhanced"
+url: "https://xlopiniumgreat.github.io/ARK-SplitScreen-Enhanced/"
 abstract: "A local two-player split-screen mod and multilingual Windows installer for ARK Survival Evolved on Steam PreAquatica 358.26. Supports two XInput controllers, side-by-side cameras, separate transfer storage and optional HSF frame generation."
 keywords:
   - ARK Survival Evolved

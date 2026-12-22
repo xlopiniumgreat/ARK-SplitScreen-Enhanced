@@ -1,0 +1,47 @@
+- slug: split-screen-pc
+  label: "PC setup"
+  title: "How to play ARK Survival Evolved split screen on PC"
+  description: "Use ARK SplitScreen Enhanced with two XInput controllers on Steam preaquatica 358.26. Start Single Player without BattlEye and join after the host spawns."
+  summary: "Check the Steam build, back up your world and start a local game together."
+
+- slug: two-controllers
+  label: "Two controllers"
+  title: "How to play ARK local co-op with two controllers"
+  description: "Connect two XInput controllers, load a Single Player world and press Menu or Start on the second controller once the host can move."
+  summary: "Check both XInput slots and fix reversed controller assignments."
+
+- slug: vertical-split-screen
+  label: "Vertical split screen"
+  title: "ARK PC vertical split screen mod and how to swap sides"
+  description: "Set VerticalSplit=1 for side-by-side views in ARK. The host starts on the right. Player two can choose Swap Screens in the pause menu to trade sides."
+  summary: "Put the host on the left without changing who controls each survivor."
+
+- slug: cave-black-screen
+  label: "Black screen in caves"
+  title: "ARK split-screen cave fix for a black screen with a HUD"
+  description: "If one ARK view goes black but the HUD stays visible, check cave reflections, daylight and exposure on The Island. Extinction gets the reflection fix only."
+  summary: "Check both views as one player enters a cave and the other follows."
+
+- slug: inventory-input
+  label: "Inventory controls"
+  title: "ARK split-screen fix for independent inventory controls"
+  description: "Set IndependentInventoryInput=1 in ArkSplitscreen.ini so one player can keep moving while the other opens inventory. Pause still affects both players."
+  summary: "Test movement and aiming while the other player checks their inventory."
+
+- slug: character-transfer
+  label: "Survivor and dinosaur transfers"
+  title: "ARK split-screen character transfers between maps"
+  description: "Back up both maps and check each player's ARK Data. Upload creatures first, then player two and the host. On the next map, spawn the host first."
+  summary: "Follow the upload and download order for both survivors and their creatures."
+
+- slug: aquatica-support
+  label: "Aquatica compatibility"
+  title: "Does ARK split screen on PC work with Aquatica?"
+  description: "Aquatica is unsupported. ARK SplitScreen Enhanced requires Steam Win64 preaquatica 358.26. Setup checks the game without changing your Steam branch."
+  summary: "Check the game build and protect your saves before testing another branch."
+
+- slug: frame-generation
+  label: "HSF frame generation"
+  title: "How to check HSF frame generation in ARK split screen"
+  description: "Open ReShade with Ctrl + Home and check the HSF tab for GENERATING. The real and displayed FPS readings cover the combined image for both players."
+  summary: "Read the HSF overlay and compare real and displayed FPS in the test logs."

@@ -1,0 +1,26 @@
+title: ARK SplitScreen Enhanced
+description: >-
+  Play ARK Survival Evolved in split screen on one PC with two controllers.
+  Setup and troubleshooting for Steam PreAquatica 358.26, including optional HSF.
+url: https://xlopiniumgreat.github.io
+baseurl: /ARK-SplitScreen-Enhanced
+repository: xlopiniumgreat/ARK-SplitScreen-Enhanced
+repo_url: https://github.com/xlopiniumgreat/ARK-SplitScreen-Enhanced
+theme: null
+markdown: kramdown
+kramdown:
+  input: GFM
+plugins:
+  - jekyll-optional-front-matter
+titles_from_headings:
+  enabled: false
+relative_links:
+  enabled: false
+exclude:
+  - README.md
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: default

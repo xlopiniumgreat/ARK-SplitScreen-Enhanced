@@ -1,0 +1,39 @@
+---
+layout: default
+home: true
+---
+<section class="hero">
+  <div>
+    <p class="eyebrow">ARK Survival Evolved &nbsp; / &nbsp; Windows</p>
+    <h1>Play ARK together<br>on <span>one PC.</span></h1>
+    <p class="intro">Two controllers, two views and one shared world. ARK SplitScreen Enhanced adds local co-op to Steam PreAquatica 358.26.</p>
+    <div class="actions">
+      <a class="button" href="split-screen-pc.html">Set up split screen <span aria-hidden="true">→</span></a>
+      <a href="aquatica-support.html">Check compatibility</a>
+    </div>
+    <p class="version">0.2.0 in development · <a href="{{ site.repo_url }}#build-from-source">Build from source</a></p>
+  </div>
+  <figure>
+    <a href="the-island-split-screen.jpg">
+      <img src="the-island-split-screen.jpg" alt="Two ARK camera views and hotbars at the green obelisk on The Island. Open the full-size test screenshot." width="1920" height="1057" fetchpriority="high">
+    </a>
+    <figcaption><span>P2 · Left</span><span>The Island &nbsp; / &nbsp; Test session</span><span>P1 · Host</span></figcaption>
+  </figure>
+</section>
+<section id="guides" aria-labelledby="guides-heading">
+  <h2 id="guides-heading">Player guides</h2>
+  <div class="directory">
+    {% for item in site.data.guides %}
+    <a class="entry" href="{{ item.slug }}.html">
+      <span class="number" aria-hidden="true">0{{ forloop.index }}</span>
+      <span><strong>{{ item.label | escape }}</strong>{{ item.summary | escape }}</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+<section class="evidence">
+  <h2>What we tested</h2>
+  <p>The 0.2.0 test on a copy of The Island used one physical controller and a test build that joined the second player automatically. A regular session needs two XInput controllers. The cave walkthrough and full map transfer were outside this test.</p>
+  <p><a href="frame-generation.html">HSF measurements</a> · <a href="{{ site.repo_url }}/blob/main/TEST-RU.md">Test report in Russian</a> · <a href="{{ site.repo_url }}/blob/main/TECHNICAL.md">Technical notes</a></p>
+</section>

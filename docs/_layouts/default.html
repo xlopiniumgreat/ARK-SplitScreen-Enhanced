@@ -1,0 +1,100 @@
+{% assign slug = page.name | split: "." | first -%}
+{% assign guide = site.data.guides | where: "slug", slug | first -%}
+{% assign title = guide.title | default: "ARK Survival Evolved split screen on PC" -%}
+{% assign description = guide.description | default: site.description -%}
+{% assign canonical = page.url | replace: "index.html", "" | absolute_url -%}
+{% assign preview = "the-island-split-screen.jpg" -%}
+{% if slug == "frame-generation" %}{% assign preview = "split-screen-hsf.jpg" %}{% endif -%}
+{% assign revision = site.github.build_revision | default: "main" -%}
+{% assign blob = site.repo_url | append: "/blob/" | append: revision | append: "/" -%}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title | escape }} | {{ site.title | escape }}</title>
+  <meta name="description" content="{{ description | escape }}">
+  <link rel="canonical" href="{{ canonical }}">
+  <link rel="icon" href="{{ '/split.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ '/guides.css' | relative_url }}">
+  <meta property="og:type" content="{% if page.home %}website{% else %}article{% endif %}">
+  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <meta property="og:title" content="{{ title | escape }}">
+  <meta property="og:description" content="{{ description | escape }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:image" content="{{ preview | absolute_url }}">
+  <meta property="og:image:alt" content="ARK Survival Evolved running with two local players on The Island">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "{% if page.home %}CollectionPage{% else %}TechArticle{% endif %}",
+    "name": {{ title | jsonify }},
+    "headline": {{ title | jsonify }},
+    "description": {{ description | jsonify }},
+    "url": {{ canonical | jsonify }},
+    "image": {{ preview | absolute_url | jsonify }},
+    "inLanguage": "en",
+    "author": {
+      "@type": "Organization",
+      "name": "ARK SplitScreen Enhanced contributors",
+      "url": {{ site.repo_url | jsonify }}
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a href="{{ '/' | relative_url }}" class="brand"><img src="{{ '/split.svg' | relative_url }}" alt="" width="39" height="33">ARK SplitScreen <span>Enhanced</span></a>
+      <nav aria-label="Main">
+        <a href="{{ '/' | relative_url }}#guides">Guides</a>
+        <a href="{{ site.repo_url }}/blob/main/README-RU.md" lang="ru">Русский</a>
+        <a class="github" href="{{ site.repo_url }}">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="wrap">
+    {% if page.home %}
+      {{ content }}
+    {% else %}
+    <div class="reader">
+      <nav class="side" aria-label="Player guides">
+        <p class="eyebrow">Player guides</p>
+        {% for item in site.data.guides %}
+        <a href="{{ item.slug }}.html"{% if item.slug == slug %} aria-current="page"{% endif %}>{{ item.label | escape }}</a>
+        {% endfor %}
+      </nav>
+      <article>
+        <p class="eyebrow">Steam Win64 &nbsp; / &nbsp; PreAquatica 358.26</p>
+        {% comment %}Keep source Markdown usable on GitHub and in offline archives. Pin code links to this build.{% endcomment %}
+        {% assign prefix = blob | prepend: 'href="' %}
+        {% assign body = content | replace: 'href="README.md"', 'href="./"' | replace: 'href="../', prefix %}
+        {% for item in site.data.guides %}
+          {% assign md = item.slug | prepend: 'href="' | append: '.md' %}
+          {% assign html = item.slug | prepend: 'href="' | append: '.html' %}
+          {% assign body = body | replace: md, html %}
+        {% endfor %}
+        {{ body }}
+        <div class="sources">
+          <a href="{{ blob }}docs/{{ page.name }}">Source for this guide</a>
+          <a href="{{ blob }}CITATION.cff">Cite this project</a>
+          <a href="{{ site.repo_url }}/issues">Report an issue</a>
+        </div>
+      </article>
+    </div>
+    {% endif %}
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>ARK SplitScreen Enhanced is an independent mod based on <a href="https://github.com/TheSplitScreenGuy/Ark-Survival-Evolved-Splitscreen/tree/68c410bda5fead19ba09d355e99e3a5843babf92">TheSplitScreenGuy’s original work</a>, © 2026 JorgeMayo11789.</p>
+      <nav aria-label="Project links">
+        <a href="{{ blob }}NOTICE.md">Credits and licenses</a>
+        <a href="{{ '/llms.txt' | relative_url }}">Text index</a>
+        <a href="{{ '/sitemap.xml' | relative_url }}">Sitemap</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,8 +1,10 @@
 # ARK PC vertical split screen mod
 
-On Steam Win64 `preaquatica` **358.26**, [ARK SplitScreen Enhanced](../README.md) puts two players side by side. A vertical divider gives each player half the width and the full height of the screen. The default preset places **P1 on the right** and **P2 on the left**.
+On Steam Win64 `preaquatica` **358.26**, [ARK SplitScreen Enhanced](../README.md) uses `VerticalSplit=1` for two side-by-side cameras in ARK Survival Evolved. The default preset places **P1 on the right** and **P2 on the left**. To exchange sides during play, open P2’s pause menu and select **SWAP SCREENS**.
 
 ![Two independently framed views at the green obelisk. Each has a separate hotbar and status indicators.](the-island-split-screen.jpg)
+
+At 1920 × 1080 each view is 960 × 1080. The image shows a test session with automatic P2 joining. In a regular session a second controller is required.
 
 ## Put the host on the left
 
@@ -18,4 +20,4 @@ Close ARK and open `ShooterGame\Binaries\Win64\ArkSplitscreen.ini`. Check that t
 
 If the layout stays stacked, check `ArkSplitscreen.log` in the same folder for `keeping engine layout` or `Vertical HUD unavailable`. The [layout code](../core/src/dllmain.cpp) keeps the game’s layout when its compatibility checks fail. Run **Diagnostics** and review the [client requirements](../TECHNICAL.md#target-and-boundaries). Two recorded cameras alone cannot confirm correct HUD placement.
 
-See the [credits](../NOTICE.md#original-split-screen-implementation) for the original implementation and the changes in this independent project.
+[Supplied preset](../core/build/ArkSplitscreen.ini) · [Layout tests](../core/tests/layout_test.cpp) · [All player guides](README.md)

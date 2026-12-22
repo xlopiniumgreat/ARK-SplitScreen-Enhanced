@@ -1,0 +1,123 @@
+:root {
+  color-scheme: dark;
+  --ink: #0c151e;
+  --panel: #13222e;
+  --line: #2a3c49;
+  --text: #f3f8fa;
+  --soft: #b7c9d4;
+  --mint: #5cead2;
+  --gold: #ffca77;
+  --mono: "Cascadia Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--ink);
+  color: var(--soft);
+  margin: 0;
+  font: 1.0625rem/1.65 "Segoe UI", system-ui, sans-serif;
+}
+.wrap { width: min(74rem, 92%); margin: auto; }
+h1, h2, strong { color: var(--text); }
+h1, h2 { line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 4vw, 3.2rem); margin: .45em 0; }
+h2 { font-size: clamp(1.48rem, 2.45vw, 2rem); margin: 1.6em 0 .65em; }
+a { color: var(--mint); text-underline-offset: .22em; text-decoration-thickness: 1px; }
+a:hover { color: white; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.skip { position: absolute; left: 1rem; top: -10rem; padding: 1rem; background: var(--ink); }
+.skip:focus { top: 1rem; }
+header, footer { font-size: .94rem; background: #0a121a; }
+header { border-bottom: 1px solid var(--line); }
+.bar, .bar nav, .brand, .actions, figcaption, .sources, footer nav { display: flex; align-items: center; }
+.bar { justify-content: space-between; gap: .75rem; min-height: 4.8rem; }
+.bar a, .side a, .entry, .button { text-decoration: none; }
+.bar a { color: var(--text); }
+.bar a:hover, .brand span, .hero h1 span, .entry:hover strong { color: var(--mint); }
+.brand { font-weight: 750; font-size: 1.17rem; letter-spacing: -.03em; gap: .25em; }
+.brand img { margin-right: .42rem; }
+.bar nav, .actions, .sources, footer nav { gap: .9rem 1.6rem; flex-wrap: wrap; }
+.github { padding: .38rem .9rem; border: 1px solid #536674; border-radius: 6px; }
+.github span { color: var(--mint); }
+.hero {
+  display: grid;
+  grid-template-columns: 41fr 59fr;
+  align-items: center;
+  gap: 4%;
+  padding: clamp(2rem, 5vw, 4.4rem) 0;
+}
+.eyebrow, figcaption, .number { font: 600 .8rem/1.5 var(--mono); letter-spacing: .07em; text-transform: uppercase; }
+.eyebrow { color: var(--mint); margin: 0; }
+.hero h1 { font-size: clamp(2.45rem, 4vw, 3.65rem); line-height: 1.06; margin: .32em 0; letter-spacing: -.05em; }
+.intro { font-size: 1.17rem; line-height: 1.55; max-width: 39em; }
+.actions { margin-top: 1.65rem; font-size: .96rem; font-weight: 600; }
+.button { border-radius: 6px; background: var(--mint); color: var(--ink); padding: .76rem 1.15rem; font-weight: 720; }
+.button:hover { background: white; color: var(--ink); }
+.button span { padding-left: .5em; }
+.version { font-size: .88rem; margin-bottom: 0; }
+.version a, footer a { color: inherit; }
+figure { margin: 0; background: var(--panel); border: 1px solid #395260; border-radius: 12px; box-shadow: 0 16px 42px #0005; }
+figure img, article img { width: 100%; height: auto; display: block; border-radius: 10px; }
+figure img { border-radius: 11px 11px 0 0; }
+figcaption { justify-content: space-between; padding: .76rem 1.15rem; font-size: .72rem; }
+figcaption span:first-child { color: var(--mint); }
+figcaption span:last-child, .number { color: var(--gold); }
+#guides { scroll-margin-top: 2rem; }
+#guides h2 { margin-top: 0; }
+.directory { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4%; }
+.entry {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1.3rem .4rem;
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+  font-size: .98rem;
+  line-height: 1.5;
+}
+.entry strong { display: block; font-size: 1.19rem; margin-bottom: .28rem; }
+.entry:hover { background: var(--panel); }
+.arrow { color: var(--mint); font-size: 1.25rem; }
+.evidence { margin: 2rem 0 4rem; border-left: 3px solid var(--gold); background: var(--panel); padding: 1.6rem 2rem; }
+.evidence h2 { margin-top: 0; font-size: 1.43rem; }
+.evidence p { max-width: 86ch; margin: .5rem 0; }
+.reader { display: grid; grid-template-columns: 15rem minmax(0, 50rem); gap: 6%; margin: 3.6rem 0; }
+.side { position: sticky; top: 1.5rem; align-self: start; font-size: .96rem; }
+.side p { margin: 0 0 1rem .75rem; }
+.side a { display: block; color: var(--soft); padding: .55rem .75rem; border-left: 2px solid var(--line); }
+.side a:hover, .side [aria-current] { color: var(--text); background: var(--panel); border-color: var(--mint); }
+article { overflow-wrap: anywhere; }
+article > h1 + p { font-size: 1.19rem; color: #d7e5ef; }
+article img { margin: 1.6rem 0; }
+li { margin-block: .6rem; padding-left: .3em; }
+li::marker { font-weight: 700; color: var(--mint); }
+ol, ul { padding-left: 1.4em; }
+table { border-collapse: collapse; width: 100%; font-size: .94rem; margin: 1.4rem 0; }
+td, th { text-align: left; vertical-align: top; border: 1px solid var(--line); padding: .65rem .85rem; }
+th { background: var(--panel); color: var(--text); }
+td:first-child { min-width: 9em; }
+code { font: .9em/1.6 var(--mono); padding: .08em .24em; background: #1c2c39; color: #ffe0aa; border-radius: .2em; }
+pre { overflow: auto; background: #071018; border-radius: 6px; padding: 1rem; }
+pre code { padding: 0; background: transparent; color: #ceece9; }
+.sources { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 1.3rem; font-size: .94rem; }
+footer { border-top: 1px solid var(--line); padding: 1.5rem 0 2rem; }
+footer p { margin: 0 0 .6rem; }
+footer nav a { color: var(--mint); }
+@media (max-width: 60rem) {
+  .hero { grid-template-columns: auto; gap: 2rem; }
+  .hero h1 { font-size: clamp(2.5rem, 7vw, 3.6rem); }
+  .reader { display: flex; flex-direction: column-reverse; gap: 2rem; margin: 2.3rem 0; }
+  .side { position: static; width: 100%; }
+}
+@media (max-width: 43rem) {
+  .bar { flex-direction: column; padding: 1rem 0; }
+  .directory { grid-template-columns: 1fr; }
+  .actions { gap: 1rem; }
+  .entry { gap: .7rem; }
+  .evidence { padding: 1.1rem; margin: 1.75rem 0; }
+  figcaption { font-size: .65rem; letter-spacing: 0; padding: .65rem .5rem; }
+  td, th { padding: .5rem; }
+  td:first-child { min-width: 0; }
+  table { table-layout: fixed; font-size: .88rem; }
+  .sources, footer nav { gap: .7rem 1rem; }
+}

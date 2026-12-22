@@ -1,0 +1,11 @@
+---
+layout: none
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {% assign root = site.url | append: site.baseurl | xml_escape -%}
+  <url><loc>{{ root }}/</loc></url>
+  {% for guide in site.data.guides -%}
+  <url><loc>{{ root }}/{{ guide.slug | xml_escape }}.html</loc></url>
+  {% endfor -%}
+</urlset>
