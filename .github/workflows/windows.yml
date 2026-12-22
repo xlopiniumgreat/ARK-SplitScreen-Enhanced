@@ -1,0 +1,76 @@
+name: Windows build and offline tests
+
+'on':
+  push:
+    branches:
+      - '**'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and verify Windows x64
+    runs-on: windows-2025
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Compile the core and installer and run offline tests
+        run: |
+          .\build.ps1 -RebuildCore -Tests
+          if (!(Test-Path -LiteralPath 'out\ARK-SplitScreen-Setup.exe' -PathType Leaf)) {
+            throw 'The Windows installer is missing.'
+          }
+
+      - name: Create packages
+        run: .\tools\package.ps1
+
+      - name: Check package contents before uploading
+        run: |
+          $archives = @(Get-ChildItem -LiteralPath 'out\release' -File -Filter '*.zip')
+          if (!$archives.Count) { throw 'No ZIP files were produced.' }
+          $hashes = Get-Item -LiteralPath 'out\release\SHA256.txt'
+          if (!$hashes.Length) { throw 'The checksum file is empty.' }
+          foreach ($file in $archives) {
+            $archive = [System.IO.Compression.ZipFile]::OpenRead($file.FullName)
+            try {
+              if (!$archive.Entries.Count) { throw "Empty package $($file.Name)" }
+              foreach ($entry in $archive.Entries) {
+                $name = $entry.Name
+                if ($name -match '\.(exe|dll)$' -and $name -notin 'ARK-SplitScreen-Setup.exe','xinput1_3.dll') {
+                  throw "Unexpected binary $name"
+                }
+                if ($name -match '\.(addon32|addon64|ark|arkprofile|arktribe|arktributetribe|bak|dmp|log|pdb|zip|7z|rar)$') {
+                  throw "Unexpected package entry $name"
+                }
+              }
+            }
+            finally {
+              $archive.Dispose()
+            }
+          }
+
+      - name: Save review artifacts for seven days
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ark-splitscreen-windows-x64-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            out/release/*.zip
+            out/release/SHA256.txt
+          if-no-files-found: error
+          include-hidden-files: false
+          compression-level: 0
+          retention-days: 7

@@ -1,0 +1,79 @@
+name: Bug report
+description: Report a problem installing, using or removing ARK SplitScreen Enhanced.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For security concerns, follow SECURITY.md and keep the details private.
+        If progress appears to be missing, stop playing and preserve the entire `ShooterGame\Saved` folder before troubleshooting. Do not recreate the issue on your only save.
+  - type: input
+    id: version
+    attributes:
+      label: Installer version or commit
+      placeholder: "0.2.0"
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: Store, game version and branch
+      description: Include the Steam build ID if known.
+      placeholder: "Steam Win64, 358.26, preaquatica, build 19239750"
+    validations:
+      required: true
+  - type: dropdown
+    id: profile
+    attributes:
+      label: Selected profile
+      options:
+        - SplitScreen
+        - SplitScreen + HSF
+        - Before profile selection
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Where did the problem appear?
+      options:
+        - Detecting or verifying the client
+        - Installing or changing profiles
+        - Removing or restoring files
+        - Joining, saving or loading
+        - Gamepads, inventory or HUD
+        - Graphics, lighting or frame generation
+        - Transferring survivors or creatures
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Test environment
+      description: Include Windows version, GPU, input devices, map and other mods where relevant. For HSF, include driver, ReShade and HSF versions and window mode.
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps and result
+      description: Describe the last successful step, what you expected and what actually happened. Mention which player was affected.
+      placeholder: |
+        1. Start a local world with two XInput controllers.
+        2. Open player 2's inventory.
+        Expected behaviour
+        Actual behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: excerpt
+    attributes:
+      label: Short, redacted error message
+      description: Paste only the relevant lines. Remove account IDs, names, private paths, tokens and machine addresses. Keep complete logs, crash dumps, backups and save files private.
+      render: text
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: I checked this report and its attachments for private data.
+          required: true

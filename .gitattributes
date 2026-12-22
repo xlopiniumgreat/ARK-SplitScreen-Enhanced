@@ -1,0 +1,12 @@
+*.tsv -text
+*.ico -text
+*.ini -text
+assets/ReShade-LICENSE.md -text
+core/LICENSE -text
+*.bat text eol=crlf
+*.png -text
+LICENSE -text
+*.ps1 text eol=crlf
+*.cs text eol=lf
+*.cpp text eol=lf
+*.inc text eol=lf

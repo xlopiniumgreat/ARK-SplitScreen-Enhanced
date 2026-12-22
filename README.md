@@ -1,0 +1,78 @@
+# ARK SplitScreen Enhanced
+
+[Русский](README-RU.md) · [Technical guide](TECHNICAL.md) · [Changes](CHANGELOG.md) · [Credits](NOTICE.md) · [Build and test](CONTRIBUTING.md)
+
+Play **ARK: Survival Evolved** together on one Windows PC with two controllers. The host plays on the right, the second survivor on the left. Both players get their own HUD and local ARK Data storage. Choose the base mod or add optional HSF frame generation in the same installer.
+
+**0.2.0 is a development build.** This repository contains source code. There is no published installer release. [Build from source](#build-from-source) to test it on a copy of the game.
+
+![English installer showing both profiles on a test copy](docs/setup-en.png)
+
+## Compatibility
+
+| Component | Support |
+|---|---|
+| Game | ARK: Survival Evolved, Steam Win64, `preaquatica` 358.26. Setup checks the executable against a [known SHA-256](TECHNICAL.md). |
+| Mode | Local single player, two XInput controllers, launch without BattlEye. Do not join servers with these modules installed. |
+| Windows | Windows 10 or 11 x64, .NET Framework 4.8, local writable game folder |
+| Optional HSF | NVIDIA RTX, current drivers, Direct3D 11, windowed or borderless mode. Frame generation is experimental on RTX 20 and 30 series. |
+
+Steam public, Epic Games Store, ARK: Survival Ascended and other executables are unsupported. Setup does not switch Steam branches.
+
+## Choose a profile
+
+| SplitScreen | SplitScreen + HSF |
+|---|---|
+| Side-by-side cameras, independent gamepad input while one inventory is open, per-view lighting fixes on The Island and Extinction, and separate survivor transfer storage. Works offline. | All base features plus [Hunter's Sloppy Frames](https://github.com/Capt-Hunter/HSF/releases/tag/v0.13) for the combined image. Requires consent before downloading the graphics components. |
+
+Frame generation changes the displayed frame rate. Input and simulation still run at the base rate. Fast camera movement or HUD elements may show visual artifacts. A shared pause still pauses both players.
+
+## Build from source
+
+Install Visual Studio C++ x64 Build Tools with the Windows SDK, .NET Framework 4.8 and Python 3.8+. From a PowerShell prompt in a clean checkout, run
+
+```powershell
+.\build.ps1 -RebuildCore -Tests
+.\tools\package.ps1
+```
+
+The installer is `out\ARK-SplitScreen-Setup.exe`. ZIP files and checksums go to `out\release`. No game files or downloaded graphics components are needed to compile. Local builds are unsigned. Leave Windows protection enabled.
+
+## First game
+
+1. Close ARK and HSF. Back up the entire `ShooterGame\Saved` folder. Start with a separate copy. Setup backs up the files it changes, excluding your world and survivor data.
+2. Open the installer. Switch between **EN** and **RU** in the header. Check the proposed path carefully or select **Browse** and choose your test copy. Select **Check**.
+3. Pick a profile and select **Install**. HSF users can download the pinned components or select a local folder containing the [three original packages](#optional-graphics-packages).
+4. Launch ARK without BattlEye, enter single player and load a map. Once the host has spawned, press **Menu / Start** on the second player's controller.
+5. If the controllers are reversed, close ARK and set `SwapGamepads=0` in `ShooterGame\Binaries\Win64\ArkSplitscreen.ini`. Confirm assignments on the copy.
+
+## Update, import or remove
+
+- **Update** upgrades the recognized 0.1.0 installer build. Setup keeps the original Engine.ini backup and your profile preferences.
+- **Import** adopts a [known manual build](TECHNICAL.md), including the original ArkSplitscreen v1.0. It backs up the DLL and INI, adds missing Enhanced defaults and leaves existing graphics mods alone. Removing the managed installation restores the previous manual files. Unknown DLLs are blocked.
+- Choose another profile to switch. **Verify files** checks the managed files. **Repair** restores missing ones. Keep this installer and `ShooterGame\ARK-SplitScreen-Backup`.
+- Before **Remove**, download stored survivors and creatures and recover items on both players. The second player's data stays on disk but can become inaccessible without the mod. Keep `SeparateTransferProfiles=1`. Importing the mod does not split an old shared save or move any survivors.
+
+## Troubleshooting
+
+Select **Diagnostics** for controller count, configuration checks and camera evidence from the most recent log. Review the report before sharing. Omit raw logs, player IDs, game saves and personal paths.
+
+For HSF, leave the game in focus for a minute. Check **Ctrl + Home → HSF** and look for **GENERATING**. After Alt+Tab, check again with the game in focus. **Verify files** reports the latest successful frame-generation sample if available, including whether it later stopped. See [test notes in Russian](TEST-RU.md) for what was actually tested.
+
+If setup reports `unfinished.txt`, keep ARK closed. Preserve the backup directory and consult [recovery details](TECHNICAL.md). Avoid deleting backup markers or bypassing compatibility checks.
+
+## Optional graphics packages
+
+Setup retrieves the files over HTTPS from the original sources and checks sizes and SHA-256. For offline installation, put these three unmodified files in one folder.
+
+| Local filename | Original download |
+|---|---|
+| `HSF-0.13.zip` | [Capt-Hunter / HSF 0.13](https://github.com/Capt-Hunter/HSF/releases/tag/v0.13) |
+| `ReShade_Setup_6.8.0_Addon.exe` | [ReShade 6.8.0 Full Add-On Support](https://reshade.me/downloads/ReShade_Setup_6.8.0_Addon.exe) |
+| `iMMERSE.zip` | [iMMERSE at f57d3afa](https://codeload.github.com/martymcmodding/iMMERSE/zip/f57d3afa1ebe5d1fd6152d4f6fb9a2e75bd1d1cb) · save under the filename shown |
+
+HSF uses `hsf-dlssg-helper64.exe` on Direct3D 11. Read the [HSF guide](https://github.com/Capt-Hunter/HSF/blob/v0.13/docs/user-guide.md) and [third-party terms](NOTICE.md) before installing. HSF is licensed for noncommercial use.
+
+## Acknowledgements
+
+This independent project builds on [TheSplitScreenGuy's Ark-Survival-Evolved-Splitscreen v1.0](https://github.com/TheSplitScreenGuy/Ark-Survival-Evolved-Splitscreen/tree/68c410bda5fead19ba09d355e99e3a5843babf92), © 2026 JorgeMayo11789, [MIT](core/LICENSE). See [NOTICE](NOTICE.md) for the original work and Enhanced additions.
