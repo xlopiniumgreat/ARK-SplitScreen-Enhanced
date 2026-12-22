@@ -6,7 +6,9 @@ Play **ARK: Survival Evolved** in split screen on one Windows PC with two contro
 
 **Steam Win64 · PreAquatica 358.26 · Local single player without BattlEye**
 
-Version 0.2.0 is in development. [Build from source](#build-from-source) and test on a copy. There is no published installer release.
+**[Download the Windows x64 installer · v0.2.0 (ZIP)](https://github.com/xlopiniumgreat/ARK-SplitScreen-Enhanced/releases/download/v0.2.0/ARK-SplitScreen-Enhanced-0.2.0-win64.zip)** · [Release notes and SHA-256](https://github.com/xlopiniumgreat/ARK-SplitScreen-Enhanced/releases/tag/v0.2.0) · [Build from source](#build-from-source)
+
+Extract the ZIP and open `ARK-SplitScreen-Enhanced\ARK-SplitScreen-Setup.exe`. The installer is unsigned. Keep Windows protection enabled, back up `ShooterGame\Saved` and [try the mod on a copy first](#first-game).
 
 ![ARK Survival Evolved vertical split screen on PC. Two players at the green obelisk with a Brontosaurus and a Megaloceros. HSF shows 80 FG and 40 BASE.](docs/the-island-split-screen.jpg)
 

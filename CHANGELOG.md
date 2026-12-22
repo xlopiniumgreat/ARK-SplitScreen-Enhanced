@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.2.0 · development build
+## 0.2.0 · 2026-12-22
+
+First public [Windows x64 installer](https://github.com/xlopiniumgreat/ARK-SplitScreen-Enhanced/releases/tag/v0.2.0) for Steam PreAquatica 358.26. Choose SplitScreen or SplitScreen + HSF in the same installer.
 
 - Choose English, Russian, Japanese, Simplified Chinese, Korean, Spanish or Brazilian Portuguese in the installer and CLI. Keep the selected folder and profile when switching languages.
 - Add player guides, two split-screen screenshots and HSF measurements with downloadable data.

@@ -4,7 +4,9 @@
 
 Локальная игра вдвоём в **ARK: Survival Evolved** на одном ПК. Справа играет хост, слева — второй выживший. У каждого собственный интерфейс и отдельные «Данные ARK». В одном мастере можно установить разделение экрана или дополнительно включить генерацию кадров HSF.
 
-**0.2.0 — версия для тестирования.** В репозитории опубликованы исходники. Официального релиза установщика пока нет.
+**[Скачать установщик для Windows x64 · v0.2.0 (ZIP)](https://github.com/xlopiniumgreat/ARK-SplitScreen-Enhanced/releases/download/v0.2.0/ARK-SplitScreen-Enhanced-0.2.0-win64.zip)** · [Описание выпуска и SHA-256](https://github.com/xlopiniumgreat/ARK-SplitScreen-Enhanced/releases/tag/v0.2.0)
+
+Только для Steam PreAquatica 358.26 и локальной одиночной игры без BattlEye. Распакуйте ZIP и откройте `ARK-SplitScreen-Enhanced\ARK-SplitScreen-Setup.exe`. Установщик без цифровой подписи. Оставьте защиту Windows включённой, сохраните резервную копию `ShooterGame\Saved` и сначала проверьте мод на копии игры.
 
 ![Два игрока у зелёного обелиска на The Island. Слева виден бронтозавр, справа хост видит второго игрока и оленя.](docs/the-island-split-screen.jpg)
 

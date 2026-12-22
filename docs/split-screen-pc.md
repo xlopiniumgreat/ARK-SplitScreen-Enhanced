@@ -4,7 +4,9 @@
 
 ## Which version do I need?
 
-Version **0.2.0** is a development build. There is no published installer release. [Build the installer from source](../README.md#build-from-source) to get `out\ARK-SplitScreen-Setup.exe`. Setup checks the [exact game executable](../TECHNICAL.md#target-and-boundaries) and leaves your Steam branch unchanged. [Aquatica](aquatica-support.md), the Steam public branch, Epic Games and ARK Survival Ascended are unsupported.
+[Download v0.2.0 for Windows x64 (ZIP)](https://github.com/xlopiniumgreat/ARK-SplitScreen-Enhanced/releases/download/v0.2.0/ARK-SplitScreen-Enhanced-0.2.0-win64.zip) and compare the ZIP's SHA-256 with [SHA256.txt on the release page](https://github.com/xlopiniumgreat/ARK-SplitScreen-Enhanced/releases/tag/v0.2.0). Extract the archive and open the `ARK-SplitScreen-Enhanced` folder. The installer is unsigned. Leave Windows protection enabled.
+
+Setup checks the [exact game executable](../TECHNICAL.md#target-and-boundaries) and leaves your Steam branch unchanged. [Aquatica](aquatica-support.md), the Steam public branch, Epic Games and ARK Survival Ascended are unsupported.
 
 ## Start a game together
 

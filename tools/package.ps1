@@ -11,7 +11,7 @@ $null=New-Item -ItemType Directory -Force -Path $target
 if ((Get-Item -LiteralPath "$root\out").LinkType -or (Get-Item -LiteralPath $target).LinkType){throw 'Use regular output directories.'}
 
 $docs=@('README.md','README-RU.md','TECHNICAL.md','TECHNICAL-RU.md','TEST-RU.md','CHANGELOG.md',
-    'LICENSE','NOTICE.md','SECURITY.md','CONTRIBUTING.md','docs\setup-ru.png','docs\setup-en.png')
+    'LICENSE','core\LICENSE','assets\ReShade-LICENSE.md','NOTICE.md','SECURITY.md','CONTRIBUTING.md','docs\setup-ru.png','docs\setup-en.png')
 $docs+=@('CITATION.cff','docs\README.md','docs\the-island-split-screen.jpg','docs\split-screen-hsf.jpg',
     'docs\hsf-sessions.svg','docs\hsf-sessions.csv',
     'docs\split-screen-pc.md','docs\two-controllers.md','docs\vertical-split-screen.md',
@@ -23,8 +23,8 @@ $sources=$docs+@('.gitignore','.gitattributes','app.manifest','build.ps1',
     'locales\en.tsv','locales\ja.tsv','locales\zh-Hans.tsv','locales\ko.tsv','locales\es.tsv','locales\pt-BR.tsv',
     'tests\check_locales.py',
     'Program.cs','SetupWindow.cs','Disk.cs','Engine.cs','I18n.cs','EngineIni.cs','Migration.cs','Diagnostics.cs','Graphics.cs',
-    'assets\setup.ico','assets\ReShade.ini','assets\ReShadePreset.ini','assets\graphics.tsv','assets\ReShade-LICENSE.md',
-    'core\build.bat','core\LICENSE','core\build\ArkSplitscreen.ini','core\src\CaveLighting.inc','core\src\ClientGuard.inc',
+    'assets\setup.ico','assets\ReShade.ini','assets\ReShadePreset.ini','assets\graphics.tsv',
+    'core\build.bat','core\build\ArkSplitscreen.ini','core\src\CaveLighting.inc','core\src\ClientGuard.inc',
     'core\src\dllmain.cpp','core\src\InventoryInput.inc','core\src\Profiles.inc','core\src\TransferIntro.inc','core\src\xinput1_3.def',
     'core\tests\cave_test.cpp','core\tests\client_guard_test.cpp','core\tests\layout_test.cpp','core\tests\slots_test.cpp',
     'core\tests\transfer_intro_test.cpp','core\tools\check_client.py','core\tools\extract_test_parts.py',

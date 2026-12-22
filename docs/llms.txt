@@ -9,6 +9,7 @@ layout: none
 ## Guides
 
 - [Project home]({{ root }}/) — Setup, compatibility and troubleshooting
+- [Windows x64 installer](https://github.com/xlopiniumgreat/ARK-SplitScreen-Enhanced/releases/latest) — Release notes, Win64 ZIP and SHA-256 checksums
 {% for guide in site.data.guides -%}
 - [{{ guide.title }}]({{ root }}/{{ guide.slug }}.html) — {{ guide.summary }}
 {% endfor %}

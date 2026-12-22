@@ -2,7 +2,7 @@
 
 [Read on the website](https://xlopiniumgreat.github.io/ARK-SplitScreen-Enhanced/) · [Build from source](../README.md#build-from-source) · [Русский](../README-RU.md)
 
-For two people on one Windows PC, use ARK Survival Evolved **Steam Win64 `preaquatica` 358.26**, two XInput controllers and Single Player without BattlEye. Back up `ShooterGame\Saved` and test on a copy. Version 0.2.0 is in development.
+[Download the Windows x64 installer and checksums for v0.2.0](https://github.com/xlopiniumgreat/ARK-SplitScreen-Enhanced/releases/tag/v0.2.0). For two people on one Windows PC, use ARK Survival Evolved **Steam Win64 `preaquatica` 358.26**, two XInput controllers and Single Player without BattlEye. Back up `ShooterGame\Saved` and test on a copy.
 
 ## Set up local co-op
 
