@@ -25,12 +25,16 @@ function Get-TestInstaller([string]$Path, [string]$Version) {
         $item.VersionInfo.FileVersion -eq $Version) "Expected ARK SplitScreen Enhanced installer $Version."
     $item.FullName
 }
-$currentSetup = Get-TestInstaller $Wizard '0.2.0.0'
-$oldSetup = Get-TestInstaller $Previous '0.1.0.0'
+$currentSetup = Get-TestInstaller $Wizard '0.2.1.0'
+$oldVersion = (Get-Item -LiteralPath $Previous).VersionInfo.FileVersion
+Assert-TestCondition ($oldVersion -in '0.1.0.0','0.2.0.0') 'Supply a 0.1.0 or 0.2.0 installer.'
+$oldSetup = Get-TestInstaller $Previous $oldVersion
 $clientFile = Get-Item -LiteralPath $Client
 $packageDir = Get-Item -LiteralPath $Packages
 $clientHash = '9BC401417A776C5244A1B0B3255DC3AF4A9D73E3F5C1BA96228FBE3FB1A43477'
-$oldDllHash = '64958D4655D3ADD0C4AE4BCF8207B09EBAE077EEA15EE15A52DCDBF37BE51769'
+$oldDllHash = if ($oldVersion -eq '0.2.0.0') {
+    '87584D094829B4CFDDA88E2ADC4AFA5441B59661854BE6E55A71EB35924D99E9'
+} else { '64958D4655D3ADD0C4AE4BCF8207B09EBAE077EEA15EE15A52DCDBF37BE51769' }
 Assert-TestCondition (!$clientFile.PSIsContainer -and $clientFile.Name -eq 'ShooterGame.exe' -and
     (Get-TestDigest $clientFile.FullName) -eq $clientHash) 'Supply a known Steam 358.26 client copy.'
 Assert-TestCondition $packageDir.PSIsContainer 'Supply a local package directory.'
@@ -127,6 +131,7 @@ function Invoke-SetupCase($Tree, [string]$Action, [int]$Exit = 0, [string]$Langu
 }
 function Assert-Installed($Tree, [string]$Mode) {
     $receipt = [IO.File]::ReadAllLines("$($Tree.Backup)\current.txt")
+    Assert-TestCondition ($receipt[0] -eq 'ARK-SSE/2' -and $receipt[7] -eq '0.2.1' -and $receipt[4] -ne $oldDllHash) 'Upgrade did not replace the core.'
     Assert-TestCondition ($receipt[1] -eq $Mode -and $receipt[4] -eq (Get-TestDigest "$($Tree.Win)\xinput1_3.dll")) 'Incorrect receipt.'
     Assert-TestCondition ([IO.File]::ReadAllText($Tree.Ini) -ceq $initial.Replace('False','True')) 'Unexpected Engine.ini.'
     Assert-TestCondition ([IO.File]::Exists("$($Tree.Win)\hsf.addon64") -eq ($Mode -eq 'hsf')) 'Wrong graphics profile.'
@@ -138,11 +143,30 @@ function Test-Removal($Tree) {
     Assert-TestCondition ((Get-TreeState $Tree -ContentsOnly) -ceq $Tree.Original) "Files not restored in $($Tree.Name)."
 }
 
-# Produce a genuine 0.1.0 pair via the previous wizard. Only the DLL and INI
+# Produce a genuine managed pair via the previous wizard. Only the DLL and INI
 # cross into the unmanaged fixtures, never the receipt or transaction directory.
 $split = New-TestTree 'Managed split'
 Invoke-SetupCase $split split -Old
-Assert-TestCondition ((Get-TestDigest "$($split.Win)\xinput1_3.dll") -eq $oldDllHash) 'Unexpected 0.1.0 DLL.'
+Assert-TestCondition ((Get-TestDigest "$($split.Win)\xinput1_3.dll") -eq $oldDllHash) 'Unexpected old DLL.'
+Invoke-SetupCase $split verify
+if ($oldVersion -eq '0.2.0.0') {
+    # Never accept a current core with a stale version label or vice versa.
+    $receipt = "$($split.Backup)\current.txt"
+    $raw = [IO.File]::ReadAllBytes($receipt)
+    try {
+        $fake = [Text.Encoding]::UTF8.GetString($raw).Replace('0.2.0','0.2.1')
+        [IO.File]::WriteAllText($receipt,$fake,[Text.UTF8Encoding]::new($false))
+        Invoke-SetupCase $split split 1
+    } finally { [IO.File]::WriteAllBytes($receipt,$raw) }
+
+    # Import with 0.2.0, upgrade with the current wizard, then restore the
+    # unmanaged pair including its exact original preset and foreign graphics.
+    $upgradedImport = New-TestTree 'Managed import' $split -ForeignGraphics
+    Invoke-SetupCase $upgradedImport import -Old -AcceptImport
+    Invoke-SetupCase $upgradedImport split
+    Assert-Installed $upgradedImport split
+    Test-Removal $upgradedImport
+}
 $unknown = New-TestTree 'Unknown' $split -ForeignInput
 Invoke-SetupCase $unknown import 1 -AcceptImport
 
@@ -151,6 +175,7 @@ Invoke-SetupCase $manual import 1
 Invoke-SetupCase $manual split 1
 Invoke-SetupCase $manual import -AcceptImport
 Assert-Installed $manual split
+Assert-TestCondition ([IO.File]::ReadAllText("$($manual.Win)\ArkSplitscreen.ini").Contains('FixFogTexture=1')) 'Missing fog fix on import.'
 Invoke-SetupCase $manual split
 Invoke-SetupCase $manual hsf 1
 Test-Removal $manual
@@ -172,7 +197,7 @@ foreach ($mode in 'split','hsf') {
     $tree = if ($mode -eq 'hsf') { $hsf } else { $split }
     $ini = "$($tree.Win)\ArkSplitscreen.ini"
     $text = [IO.File]::ReadAllText($ini)
-    Assert-TestCondition ($text.Contains('SwapGamepads=1')) 'Unexpected 0.1.0 preset.'
+    Assert-TestCondition ($text.Contains('SwapGamepads=1')) 'Unexpected old preset.'
     [IO.File]::WriteAllText($ini, $text.Replace('SwapGamepads=1','SwapGamepads=0'))
     $custom = @{}
     $custom[$ini] = Get-TestDigest $ini

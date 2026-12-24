@@ -108,12 +108,13 @@ namespace ArkSetup
         sealed class Record
         {
             public string Mode="none", Id, Original, InstalledDll, ManualDll=Disk.NoFile, ManualIni=Disk.NoFile;
-            public bool Legacy;
+            public string Version;
+            public bool Upgrade { get { return Version!=null && Version!="0.2.1"; } }
             public byte[] Raw, Baseline, Input, Preset;
             public string OriginalFile(string name){return Disk.Store+"\\"+Id+"\\"+name+".original";}
             public byte[] ToBytes(string mode)
             {
-                return Disk.Utf8.GetBytes(String.Join("\n","ARK-SSE/2",mode,Id,Original,Hash(Resource(Dll)),ManualDll,ManualIni,"0.2.0",""));
+                return Disk.Utf8.GetBytes(String.Join("\n","ARK-SSE/2",mode,Id,Original,Hash(Resource(Dll)),ManualDll,ManualIni,"0.2.1",""));
             }
             public static Record ReadAt(string home)
             {
@@ -121,15 +122,17 @@ namespace ArkSetup
                 r.Raw=Disk.Read(Disk.PathIn(home,Disk.Receipt),1024);
                 if(r.Raw==null) return r;
                 string[] f=Disk.Utf8.GetString(r.Raw).Split('\n');
-                r.Legacy=f.Length==6 && f[0]=="ARK-SSE/1" && f[5]=="" && f[4]==Previous;
-                bool current=f.Length==9 && f[0]=="ARK-SSE/2" && f[8]=="" && f[7]=="0.2.0" && f[4]==Hash(Resource(Dll));
-                if((!current && !r.Legacy) || (f[1]!="hsf" && f[1]!="split") ||
+                bool v1=f.Length==6 && f[0]=="ARK-SSE/1" && f[5]=="" && f[4]==Previous;
+                bool v2=f.Length==9 && f[0]=="ARK-SSE/2" && f[8]=="" &&
+                    ((f[7]=="0.2.0" && f[4]==Release020) || (f[7]=="0.2.1" && f[4]==Hash(Resource(Dll))));
+                if((!v1 && !v2) || (f[1]!="hsf" && f[1]!="split") ||
                     !Regex.IsMatch(f[2],@"\A[0-9]{8}-[0-9]{6}-[a-f0-9]{8}\z"))
                     throw new InvalidDataException("Другая или повреждённая установка. Используйте её исходный установщик.");
+                r.Version=v1?"0.1.0":f[7];
                 r.Mode=f[1];r.Id=f[2];r.Original=f[3];r.InstalledDll=f[4];
                 r.Baseline=Disk.Read(Disk.PathIn(home,r.OriginalFile("engine")),Limit);
                 if(Hash(r.Baseline)!=r.Original) throw new InvalidDataException("Резервная копия Engine.ini не прошла проверку.");
-                if(current)
+                if(v2)
                 {
                     r.ManualDll=f[5];r.ManualIni=f[6];
                     r.Input=Disk.Read(Disk.PathIn(home,r.OriginalFile("input")),Limit);
@@ -155,8 +158,8 @@ namespace ArkSetup
                 scan.Platform=IsSteam(scan.Root)?"Steam · 358.26":"Копия · 358.26";
                 var r=Record.ReadAt(home);
                 scan.Installed=r.Mode;
-                scan.Upgrade=r.Legacy;
-                if(r.Mode!="none")scan.Version=r.Legacy?"0.1.0":"0.2.0";
+                scan.Upgrade=r.Upgrade;
+                if(r.Mode!="none")scan.Version=r.Version;
                 if(r.Mode=="none" && (File.Exists(Disk.PathIn(home,Bin+Dll))||File.Exists(Disk.PathIn(home,Bin+Settings))))
                 {
                     ReadManual(home,r);
@@ -165,7 +168,7 @@ namespace ArkSetup
                     return scan;
                 }
                 scan.Supported=true;
-                scan.Hint= r.Legacy?"Доступно обновление 0.1.0 → 0.2.0.":
+                scan.Hint= r.Upgrade?"Доступно обновление до 0.2.1.":
                   r.Mode=="none"?"Клиент проверен. Мод не установлен.":(r.Mode=="split"?"Установлен SplitScreen.":"Установлен SplitScreen + HSF.");
             }catch(Exception e){scan.Hint=e.Message;}
             return scan;
@@ -374,7 +377,7 @@ namespace ArkSetup
             if(backup==null)return "Файлы и настройки уже в порядке.";
             string what=remove && record.Input!=null ? I18n.T("Восстановлена прежняя ручная установка.","Restored the original manual installation."):
                 import?I18n.T("SplitScreen импортирован. Графические файлы оставлены на месте.","SplitScreen imported. Existing graphics files were left in place."):
-                remove?"Мод удалён.":record.Legacy?I18n.T("Обновлено до 0.2.0.","Updated to 0.2.0."):(target=="hsf"?"SplitScreen + HSF установлен.":"SplitScreen установлен.");
+                remove?"Мод удалён.":record.Upgrade?I18n.T("Обновлено до 0.2.1.","Updated to 0.2.1."):(target=="hsf"?"SplitScreen + HSF установлен.":"SplitScreen установлен.");
             return what+" Копия изменений в ShooterGame\\"+Disk.Store+"\\"+jobs.Id;
         }
     }

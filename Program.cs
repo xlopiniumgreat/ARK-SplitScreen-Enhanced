@@ -9,8 +9,8 @@ using Microsoft.Win32;
 [assembly: AssemblyTitle("ARK SplitScreen Enhanced — Setup")]
 [assembly: AssemblyProduct("ARK SplitScreen Enhanced")]
 [assembly: AssemblyDescription("Local split-screen installer for ARK Survival Evolved, Steam Win64 358.26")]
-[assembly: AssemblyVersion("0.2.0.0")]
-[assembly: AssemblyFileVersion("0.2.0.0")]
+[assembly: AssemblyVersion("0.2.1.0")]
+[assembly: AssemblyFileVersion("0.2.1.0")]
 
 namespace ArkSetup
 {

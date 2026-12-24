@@ -303,7 +303,7 @@ namespace ArkSetup
             ui.Place(sheet, header, 0, 0, 824, 91);
             header.Paint += DrawBrand;
             ui.Caption(header, "ARK SplitScreen Enhanced", 122, 12, 345, 39, 26, true, Heading);
-            ui.Caption(header, "v0.2.0   /   Survival Evolved   /   PreAquatica 358.26", 123, 51, 347, 22, 14, false, Muted);
+            ui.Caption(header, "v0.2.1   /   Survival Evolved   /   PreAquatica 358.26", 123, 51, 347, 22, 14, false, Muted);
             localOnly = ui.Caption(header, "", 521, 20, 194, 26, 15, true, Amber);
             antiCheat = ui.Caption(header, "", 521, 46, 194, 22, 14, false, Muted);
             language = ui.Button(header, "", Tone.Outline, 721, 25, 74, 40, delegate
@@ -658,8 +658,8 @@ namespace ArkSetup
                 else if (!result.Supported)
                     Report(0, () => T("Установка недоступна для этого клиента.", "Installation is unavailable for this game client."), Amber);
                 else if (Managed && result.Upgrade)
-                    Report(0, () => T("Доступна версия 0.2.0. Обновите установленный вариант или выберите другой.",
-                        "Version 0.2.0 is available. Update the installed profile or switch to another one."), Mint);
+                    Report(0, () => T("Доступна версия 0.2.1. Обновите установленный вариант или выберите другой.",
+                        "Version 0.2.1 is available. Update the installed profile or switch to another one."), Mint);
                 else if (Managed)
                     Report(0, () => T("Выберите другой вариант или проверьте файлы текущего.",
                         "Switch profiles or check the installed files."), Muted);

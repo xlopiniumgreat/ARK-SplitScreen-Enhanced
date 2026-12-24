@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.1 · 2026-12-25
+
+[Windows x64 release](https://github.com/xlopiniumgreat/ARK-SplitScreen-Enhanced/releases/tag/v0.2.1) · [Player two join crash guide](docs/player-two-join-crash.md)
+
+- Fix a crash in the exploration map update when player two joins or reconnects on Steam PreAquatica 358.26. Both profiles include the fix. On a missing texture, the game thread waits once for queued rendering work and checks the resource again. If it is still empty, the mod skips only that upload.
+- Enable `FixFogTexture` by default, including existing presets without the key. Preserve explicit opt-outs.
+- Upgrade recognized 0.1.0 and 0.2.0 installations while retaining the original backup and user settings. Recognize manual build 20261225.1 on import.
+- Test texture readiness, repeat joins, upgrade checks and restoration of previously imported files. See the [test report](TEST-RU.md).
+
 ## 0.2.0 · 2026-12-22
 
 First public [Windows x64 installer](https://github.com/xlopiniumgreat/ARK-SplitScreen-Enhanced/releases/tag/v0.2.0) for Steam PreAquatica 358.26. Choose SplitScreen or SplitScreen + HSF in the same installer.

@@ -2,6 +2,7 @@
 {% assign guide = site.data.guides | where: "slug", slug | first -%}
 {% assign title = guide.title | default: "ARK Survival Evolved split screen on PC" -%}
 {% assign description = guide.description | default: site.description -%}
+{% assign modified = guide.modified | default: page.modified -%}
 {% assign canonical = page.url | replace: "index.html", "" | absolute_url -%}
 {% assign preview = "the-island-split-screen.jpg" -%}
 {% if slug == "frame-generation" %}{% assign preview = "split-screen-hsf.jpg" %}{% endif -%}
@@ -32,6 +33,7 @@
     "name": {{ title | jsonify }},
     "headline": {{ title | jsonify }},
     "description": {{ description | jsonify }},
+    {% if modified %}"dateModified": {{ modified | jsonify }},{% endif %}
     "url": {{ canonical | jsonify }},
     "image": {{ preview | absolute_url | jsonify }},
     "inLanguage": "en",

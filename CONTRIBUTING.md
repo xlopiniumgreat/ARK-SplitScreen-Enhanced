@@ -1,6 +1,6 @@
 # Contributing to ARK SplitScreen Enhanced
 
-Version 0.2.0 targets local, two-player **ARK: Survival Evolved** on Windows x64, Steam `preaquatica` 358.26. Reports about other clients help us plan compatibility work. Leave an unrecognised client untouched.
+Version 0.2.1 targets local, two-player **ARK: Survival Evolved** on Windows x64, Steam `preaquatica` 358.26. Reports about other clients help us plan compatibility work. Leave an unrecognised client untouched.
 
 ## Where to start
 

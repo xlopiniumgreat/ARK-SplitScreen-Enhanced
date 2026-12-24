@@ -9,7 +9,7 @@ layout: none
 ## Guides
 
 - [Project home]({{ root }}/) — Setup, compatibility and troubleshooting
-- [Windows x64 installer](https://github.com/xlopiniumgreat/ARK-SplitScreen-Enhanced/releases/latest) — Release notes, Win64 ZIP and SHA-256 checksums
+- [Windows x64 installer v0.2.1](https://github.com/xlopiniumgreat/ARK-SplitScreen-Enhanced/releases/tag/v0.2.1) — Both profiles include the map texture fix for player two joining or rejoining. The release includes the ZIP and SHA-256 checksums.
 {% for guide in site.data.guides -%}
 - [{{ guide.title }}]({{ root }}/{{ guide.slug }}.html) — {{ guide.summary }}
 {% endfor %}
@@ -21,6 +21,8 @@ layout: none
 - [Credits and third-party terms](https://github.com/xlopiniumgreat/ARK-SplitScreen-Enhanced/blob/main/NOTICE.md) — Enhanced changes and optional graphics components
 
 ## Test evidence
+
+On 25 December 2026, local builds of the map texture fix completed 40 automated joins on a copy of The Island, including 34 rejoins. Each mode completed 20 joins without a crash. These counts describe the local fix tests, separate from installer verification.
 
 The 0.2.0 two-view tests used a copy of The Island, one physical controller and a test build that joined player two automatically. They did not cover two physical controllers, a cave walkthrough or a full transfer between maps.
 

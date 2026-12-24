@@ -6,7 +6,9 @@ Play **ARK: Survival Evolved** in split screen on one Windows PC with two contro
 
 **Steam Win64 · PreAquatica 358.26 · Local single player without BattlEye**
 
-**[Download the Windows x64 installer · v0.2.0 (ZIP)](https://github.com/xlopiniumgreat/ARK-SplitScreen-Enhanced/releases/download/v0.2.0/ARK-SplitScreen-Enhanced-0.2.0-win64.zip)** · [Release notes and SHA-256](https://github.com/xlopiniumgreat/ARK-SplitScreen-Enhanced/releases/tag/v0.2.0) · [Build from source](#build-from-source)
+**[Download the Windows x64 installer · v0.2.1 (ZIP)](https://github.com/xlopiniumgreat/ARK-SplitScreen-Enhanced/releases/download/v0.2.1/ARK-SplitScreen-Enhanced-0.2.1-win64.zip)** · [Release notes and SHA-256](https://github.com/xlopiniumgreat/ARK-SplitScreen-Enhanced/releases/tag/v0.2.1) · [Build from source](#build-from-source)
+
+**New in v0.2.1** — Both profiles fix a crash that could occur when player two joined or rejoined before the map texture was ready. The fix is enabled by default. [Update an existing installation](#update-import-or-remove) or [read how the fix was tested](TECHNICAL.md#player-two-rejoins).
 
 Extract the ZIP and open `ARK-SplitScreen-Enhanced\ARK-SplitScreen-Setup.exe`. The installer is unsigned. Keep Windows protection enabled, back up `ShooterGame\Saved` and [try the mod on a copy first](#first-game).
 
@@ -77,12 +79,15 @@ The installer is `out\ARK-SplitScreen-Setup.exe`. ZIP files and checksums go to 
 
 ## Update, import or remove
 
-- **Update** upgrades the recognized 0.1.0 installer build. Setup keeps the original Engine.ini backup and your profile preferences.
-- **Import** adopts a [known manual build](TECHNICAL.md), including the original ArkSplitscreen v1.0. It backs up the DLL and INI, adds missing Enhanced defaults and leaves existing graphics mods alone. Removing the managed installation restores the previous manual files. Unknown DLLs are blocked.
+**Already using v0.2.0 or v0.1.0?** Close ARK and HSF, back up `ShooterGame\Saved` and keep `ShooterGame\ARK-SplitScreen-Backup` in place. Open v0.2.1, select the same game folder and choose **Check**. Keep the current profile, select **Update**, then **Verify files**. This preserves existing settings and the original backup. No uninstall or survivor transfer is needed.
+
+- **Import** adopts a [known manual build](TECHNICAL.md), including the original ArkSplitscreen v1.0 and the `20261225.1` fix. It backs up the DLL and INI, adds missing Enhanced defaults and leaves existing graphics mods alone. Removing the managed installation restores the previous manual files. Unknown DLLs are blocked.
 - Choose another profile to switch. **Verify files** checks the managed files. **Repair** restores missing ones. Keep this installer and `ShooterGame\ARK-SplitScreen-Backup`.
 - Before **Remove**, download stored survivors and creatures and recover items on both players. The second player's data stays on disk but can become inaccessible without the mod. Keep `SeparateTransferProfiles=1`. Importing the mod does not split an old shared save or move any survivors.
 
 ## Troubleshooting
+
+**[Does ARK crash when player two joins?](docs/player-two-join-crash.md)** Check the latest session in `ShooterGame\Binaries\Win64\ArkSplitscreen.log` for `FogTexture: map texture readiness check enabled`. Older presets without a `FixFogTexture` line use the default of `1`. If you disabled the fix, close ARK, set `FixFogTexture=1` under `[Settings]` in `ArkSplitscreen.ini` and restart.
 
 Select **Diagnostics** for controller count, configuration checks and camera evidence from the most recent log. Review the report before sharing. Omit raw logs, player IDs, game saves and personal paths.
 

@@ -1,14 +1,23 @@
 - slug: split-screen-pc
+  modified: "2026-12-25"
   label: "PC setup"
   title: "How to play ARK Survival Evolved split screen on PC"
   description: "Use ARK SplitScreen Enhanced with two XInput controllers on Steam preaquatica 358.26. Start Single Player without BattlEye and join after the host spawns."
   summary: "Check the Steam build, back up your world and start a local game together."
 
 - slug: two-controllers
+  modified: "2026-12-25"
   label: "Two controllers"
   title: "How to play ARK local co-op with two controllers"
   description: "Connect two XInput controllers, load a Single Player world and press Menu or Start on the second controller once the host can move."
   summary: "Check both XInput slots and fix reversed controller assignments."
+
+- slug: player-two-join-crash
+  modified: "2026-12-25"
+  label: "Crash when player two joins"
+  title: "ARK split screen crashes when player two joins or rejoins"
+  description: "Check for the UFogOfWar map texture crash on Steam PreAquatica 358.26. Both v0.2.1 profiles include the fix for joining and rejoining on PC."
+  summary: "Update either profile and check the log for the map texture fix."
 
 - slug: vertical-split-screen
   label: "Vertical split screen"

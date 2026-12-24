@@ -43,7 +43,7 @@
 043	Não foi possível verificar esta pasta.
 044	Feche o ARK. Você precisará confirmar a importação.
 045	A instalação não está disponível para este cliente do jogo.
-046	A versão 0.2.0 está disponível. Atualize o perfil instalado ou selecione outro.
+046	A versão 0.2.1 está disponível. Atualize o perfil instalado ou selecione outro.
 047	Troque de perfil ou verifique os arquivos instalados.
 048	Confira o caminho do jogo e tente de novo.
 049	Não foi possível verificar o jogo
@@ -115,11 +115,11 @@
 115	Verifique a predefinição. Ela deve conter uma única seção [Settings] e a opção SeparateTransferProfiles=1.
 116	O backup da instalação manual não passou na validação.
 117	É possível importar com backup. Os arquivos gráficos de terceiros serão mantidos.
-118	Atualização disponível da versão 0.1.0 para a 0.2.0.
+118	Atualização disponível para a versão 0.2.1.
 119	O instalador já gerencia esta instalação.
 120	Instalação manual original restaurada.
 121	SplitScreen importado. Os arquivos gráficos existentes foram mantidos.
-122	Atualização para a versão 0.2.0 concluída.
+122	Atualização para a versão 0.2.1 concluída.
 123	Idioma
 124	Reversão incompleta. Não inicie o jogo. Backup:
 125	Backup salvo em

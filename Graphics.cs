@@ -118,7 +118,7 @@ namespace ArkSetup
                 if (!Allowed(item, url)) throw new InvalidDataException("Переход на неизвестный адрес запрещён.");
                 var req = (HttpWebRequest)WebRequest.Create(url);
                 req.AllowAutoRedirect = false;
-                req.UserAgent = "ArkSplitScreenEnhanced/0.2.0";
+                req.UserAgent = "ArkSplitScreenEnhanced/0.2.1";
                 req.Timeout = 30000;
                 req.ReadWriteTimeout = 30000;
                 HttpWebResponse response;

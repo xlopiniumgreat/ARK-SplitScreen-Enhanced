@@ -4,6 +4,8 @@ On Steam Win64 `preaquatica` **358.26**, connect two XInput controllers and inst
 
 ## If the second player cannot join
 
+If ARK closes as the second view appears, check the [player two crash guide](player-two-join-crash.md). Both v0.2.1 profiles include the map texture fix.
+
 Open the installer, select the same game folder and choose **Diagnostics**. The report checks [Windows controller slots and the latest game log](../Diagnostics.cs) separately.
 
 | What you see | What to try |

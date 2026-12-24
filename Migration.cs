@@ -9,6 +9,8 @@ namespace ArkSetup
     internal static partial class Engine
     {
         internal const string Previous="64958D4655D3ADD0C4AE4BCF8207B09EBAE077EEA15EE15A52DCDBF37BE51769";
+        internal const string Release020="87584D094829B4CFDDA88E2ADC4AFA5441B59661854BE6E55A71EB35924D99E9";
+        internal const string ManualFogFix="3E02D4C5D060C37A6300D926C16429EEDE4BE19E8321CB604E72CB790C7E8E9C";
         // Exact shipping binaries only. Do not infer identity from file names or version strings.
         internal static string KnownManual(string digest)
         {
@@ -18,9 +20,11 @@ namespace ArkSetup
                 case "F5050E1C80A7F3C9F80E9A142DB3F1AFA7BE8957A09636F970EAF388B0A4AC43": return "20261220.2";
                 case "3484A5A836D7988313C0261E41B2FD835DAF3B4715CEFC9945FB40C608599414": return "20261222.2";
                 case "82501873C994C19A4126A4F8D766BDCF46EFA8A5E1A566D4342E8B217B670B62": return "20261222.3";
+                case Release020: return "0.2.0";
+                case ManualFogFix: return "20261225.1";
                 case Previous: return "0.1.0";
             }
-            return digest==Hash(Resource(Dll)) ? "0.2.0" : null;
+            return digest==Hash(Resource(Dll)) ? "0.2.1" : null;
         }
         static void ReadManual(string home, Record r)
         {
@@ -69,7 +73,7 @@ namespace ArkSetup
             if(header<0)throw new InvalidDataException(invalid);
             string newline=header+1<lines.Length ? lines[header+1] : "\r\n";
             var additions=new StringBuilder();
-            foreach(string item in new[]{"SeparateTransferProfiles=1","SkipTransferIntro=1","FixCaveReflections=1",
+            foreach(string item in new[]{"SeparateTransferProfiles=1","SkipTransferIntro=1","FixFogTexture=1","FixCaveReflections=1",
                 "PreserveOutsideDaylight=1","CaveExposureBias=2.0","SwapGamepads=1","VerticalSplit=1","IndependentInventoryInput=1"})
                 if(!seen.Contains(item.Split('=')[0]))additions.Append(newline).Append(item);
             if(additions.Length==0)return raw;

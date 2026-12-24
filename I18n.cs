@@ -98,7 +98,7 @@ namespace ArkSetup
             { "Проверить [Settings] не удалось. Нужен один раздел и SeparateTransferProfiles=1.", "Check the preset. It needs one [Settings] section and SeparateTransferProfiles=1." },
             { "Повреждена резервная копия ручной установки.", "Manual installation backup did not pass validation." },
             { "Доступен импорт с резервной копией. Сторонняя графика сохранится.", "Import with backup is available. Third-party graphics files will stay in place." },
-            { "Доступно обновление 0.1.0 → 0.2.0.", "Update available from 0.1.0 to 0.2.0." },
+            { "Доступно обновление до 0.2.1.", "Update available to 0.2.1." },
             { "Клиент не выбран", "No game selected" },
             { "Не определена", "Unknown" },
             { "Не удалось определить видеокарту", "Could not identify the graphics card" },

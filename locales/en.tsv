@@ -43,7 +43,7 @@
 043	Could not check this folder.
 044	Close ARK. You will be asked to confirm the import.
 045	Installation is unavailable for this game client.
-046	Version 0.2.0 is available. Update the installed profile or switch to another one.
+046	Version 0.2.1 is available. Update the installed profile or switch to another one.
 047	Switch profiles or check the installed files.
 048	Check the game path and try again.
 049	Could not check the game
@@ -115,11 +115,11 @@
 115	Check the preset. It needs one [Settings] section and SeparateTransferProfiles=1.
 116	Manual installation backup did not pass validation.
 117	Import with backup is available. Third-party graphics files will stay in place.
-118	Update available from 0.1.0 to 0.2.0.
+118	Update available to 0.2.1.
 119	This installation is already managed.
 120	Restored the original manual installation.
 121	SplitScreen imported. Existing graphics files were left in place.
-122	Updated to 0.2.0.
+122	Updated to 0.2.1.
 123	Language
 124	Rollback incomplete. Do not start the game. Backup:
 125	Backup saved in

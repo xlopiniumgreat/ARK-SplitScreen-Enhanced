@@ -59,7 +59,7 @@ namespace ArkSetup
 
         static string Diagnose(string path,Action<int,string> progress)
         {
-            var sb=new StringBuilder("ARK SplitScreen Enhanced 0.2.0\r\n");
+            var sb=new StringBuilder("ARK SplitScreen Enhanced 0.2.1\r\n");
             progress(15,I18n.T("Диагностика без записи","Running read-only checks"));
             var scan=Inspect(path);
             sb.AppendLine(I18n.Message(scan.Platform)).AppendLine(I18n.Message(scan.Gpu)).AppendLine(Gamepads());

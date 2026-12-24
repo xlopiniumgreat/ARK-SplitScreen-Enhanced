@@ -1,6 +1,6 @@
 # Security policy
 
-This policy covers the ARK SplitScreen Enhanced installer and native core. For version 0.2.0, the target is Windows x64 with the Steam `preaquatica` 358.26 build of ARK: Survival Evolved in local single-player mode.
+This policy covers the ARK SplitScreen Enhanced installer and native core. For version 0.2.1, the target is Windows x64 with the Steam `preaquatica` 358.26 build of ARK: Survival Evolved in local single-player mode.
 
 ## Report a security problem privately
 

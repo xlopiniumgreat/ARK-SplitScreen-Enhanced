@@ -1,4 +1,4 @@
-# ARK SplitScreen Enhanced 0.2.0 — technical reference
+# ARK SplitScreen Enhanced 0.2.1 — technical reference
 
 [Русский](TECHNICAL-RU.md) · [Player guide](README.md) · [Инструкция](README-RU.md) · [Test notes in Russian](TEST-RU.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
@@ -27,6 +27,7 @@ At game launch, [ClientGuard.inc](core/src/ClientGuard.inc) checks readable memo
 | [dllmain.cpp](core/src/dllmain.cpp) | Forwards XInput functions individually, swaps the first two slots, puts P1 on the right and P2 on the left, and adjusts HUD elements and the hotbar. |
 | [InventoryInput.inc](core/src/InventoryInput.inc) | Keeps the other controller active while one player uses inventory. Pause remains shared. |
 | [CaveLighting.inc](core/src/CaveLighting.inc) | Adjusts reflections per camera on The Island and Extinction. Outdoor daylight and cave exposure adjustments apply only to The Island. |
+| [FogTexture.inc](core/src/FogTexture.inc) | Checks that the exploration map texture is ready before ARK submits an update, including when player two reconnects. |
 | [Profiles.inc](core/src/Profiles.inc) | Gives each local player separate transfer filenames, including temporary saves. Under `Saved\LocalProfiles`, P1 keeps `PlayerLocalData.arkprofile` and P2 uses `P2_LocalArkData.arkprofile`. |
 | [TransferIntro.inc](core/src/TransferIntro.inc) | Uses the already-seen intro path for local survivor downloads. ARK still handles the transfer and character creation. |
 
@@ -42,6 +43,16 @@ Setup leaves existing transfer data in place and cannot separate players from an
 
 Both paths check exact package sizes and SHA-256 before extraction. Setup reads the embedded ZIP from ReShade Setup without executing it, extracts the selected files within size limits and checks the resulting hashes. See the [HSF installer guide](https://github.com/Capt-Hunter/HSF/blob/v0.13/docs/installers.md) and [player guide](README.md) for component terms and sources.
 
+## Player two rejoins
+
+The [join crash](docs/player-two-join-crash.md) occurred after ARK had already created the second view. In five crashes, `UFogOfWar::UpdateTexture` passed an empty texture reference to the renderer. The Direct3D 11 call to `RHIUpdateTexture2D` then tried to read address `0x44`.
+
+Both profiles enable `FixFogTexture=1` in `[Settings]` by default, including when an older `ArkSplitscreen.ini` omits this key. A ready texture follows the normal path without waiting. If the reference is empty on the game thread and threaded rendering is active, the core waits once for queued render commands and reads the resource again. If the reference is still empty, it skips only that upload. The next update can proceed normally. The check leaves exploration data and saves intact.
+
+Look for `FogTexture: map texture readiness check enabled` in the latest session of `ArkSplitscreen.log`. A message ending in `ready after render sync` indicates a successful retry. The core disables the check if the expected code signatures differ. Setting `FixFogTexture=0` and restarting ARK disables it for diagnosis and may bring the crash back.
+
+In [pre-release tests](TEST-RU.md) of the local core on The Island, player two joined 20 times with HSF and 20 times without it. Those 40 automated joins included 34 rejoins. All 19 empty texture references became available on retry. No uploads were skipped and ARK did not crash. These runs used a local build and automated inputs. They do not measure physical controller behaviour or establish HSF as the cause.
+
 ## Import, upgrade and removal
 
 | Starting state | Operation | Result after `remove` |
@@ -49,15 +60,17 @@ Both paths check exact package sizes and SHA-256 before extraction. Setup reads 
 | Clean folder | Select `split` or `hsf`. | Removes managed files and restores the original split-screen setting. |
 | Manual SplitScreen with a recognised DLL and no receipt | Confirm `import`. Setup first manages SplitScreen alone. | Restores the exact original DLL and preset. If there was no INI, Setup removes the one it created. |
 | Managed 0.1.0 | Select the same or another profile to update in place. | Uses the original 0.1.0 installation's Engine.ini backup. |
-| Managed 0.2.0 | Select the same profile to repair missing files, or switch profiles. | Returns to the original clean or manual state. |
+| Managed 0.2.0 | Select the installed profile and choose **Update** to keep its preferences and original backups. | Returns to the original clean or manual state. |
+| Managed 0.2.1 | Select the same profile to repair missing files, or switch profiles. | Returns to the original clean or manual state. |
 
-[Migration.cs](Migration.cs) recognises exact DLL hashes for ArkSplitscreen v1.0, `20261220.2`, `20261222.2`, `20261222.3`, Enhanced 0.1.0 and the core embedded in the running 0.2.0 installer. A matching filename or version label is insufficient. Ordinary installation refuses to replace an unmanaged pair. Import rejects an unknown or missing DLL.
+[Migration.cs](Migration.cs) recognises exact DLL hashes for ArkSplitscreen v1.0, `20261220.2`, `20261222.2`, `20261222.3`, `20261225.1`, Enhanced 0.1.0, Enhanced 0.2.0 and the core embedded in the running 0.2.1 installer. A matching filename or version label is insufficient. Ordinary installation refuses to replace an unmanaged pair. Import rejects an unknown or missing DLL.
 
 With no manual INI, import uses the supplied preset. An existing preset needs exactly one `[Settings]` section and unique keys in that section. An explicit `SeparateTransferProfiles` value must be `1`. Import keeps existing values and supplies only the missing entries from this list.
 
 ```ini
 SeparateTransferProfiles=1
 SkipTransferIntro=1
+FixFogTexture=1
 FixCaveReflections=1
 PreserveOutsideDaylight=1
 CaveExposureBias=2.0
@@ -96,7 +109,7 @@ English and Russian strings live in the source. [I18n.cs](I18n.cs) looks up the 
 | CLI arguments | Effect |
 |---|---|
 | `--action diagnose` | Read-only report, including detected problems. A successful report can describe a failed check. |
-| `--action verify` | Checks the managed profile, original backups, expected files, transfer isolation and split-screen setting. Leaves 0.1.0 in place. |
+| `--action verify` | Checks the managed profile, original backups, expected files, transfer isolation and split-screen setting. Leaves the installed version in place. |
 | `--action split` | Installs, updates, switches to or repairs SplitScreen. |
 | `--action hsf --accept-hsf` | Chooses SplitScreen + HSF after acceptance of its terms. Add `--packages "D:\Packages"` for local packages. |
 | `--action import --accept-import` | Confirms adoption of a recognised manual installation. |

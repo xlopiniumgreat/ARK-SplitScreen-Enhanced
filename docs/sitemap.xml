@@ -4,8 +4,9 @@ layout: none
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   {% assign root = site.url | append: site.baseurl | xml_escape -%}
-  <url><loc>{{ root }}/</loc></url>
+  {% assign home = site.pages | where: "home", true | first -%}
+  <url><loc>{{ root }}/</loc>{% if home.modified %}<lastmod>{{ home.modified }}</lastmod>{% endif %}</url>
   {% for guide in site.data.guides -%}
-  <url><loc>{{ root }}/{{ guide.slug | xml_escape }}.html</loc></url>
+  <url><loc>{{ root }}/{{ guide.slug | xml_escape }}.html</loc>{% if guide.modified %}<lastmod>{{ guide.modified }}</lastmod>{% endif %}</url>
   {% endfor -%}
 </urlset>

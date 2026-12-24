@@ -1,6 +1,7 @@
 ---
 layout: default
 home: true
+modified: "2026-12-25"
 ---
 <section class="hero">
   <div>
@@ -8,10 +9,11 @@ home: true
     <h1>Play ARK together<br>on <span>one PC.</span></h1>
     <p class="intro">Two controllers, two views and one shared world. ARK SplitScreen Enhanced adds local co-op to Steam PreAquatica 358.26.</p>
     <div class="actions">
-      <a class="button" href="{{ site.repo_url }}/releases/download/v0.2.0/ARK-SplitScreen-Enhanced-0.2.0-win64.zip">Download for Windows <span aria-hidden="true">↓</span></a>
+      <a class="button" href="{{ site.repo_url }}/releases/download/v0.2.1/ARK-SplitScreen-Enhanced-0.2.1-win64.zip">Download for Windows <span aria-hidden="true">↓</span></a>
       <a href="split-screen-pc.html">Setup guide</a>
     </div>
-    <p class="version">v0.2.0 · x64 ZIP · <a href="{{ site.repo_url }}/releases/tag/v0.2.0">Release notes and SHA-256</a> · <a href="aquatica-support.html">Compatibility</a></p>
+    <p class="version">v0.2.1 · x64 ZIP · <a href="{{ site.repo_url }}/releases/tag/v0.2.1">Release notes and SHA-256</a> · <a href="aquatica-support.html">Compatibility</a></p>
+    <p>Both profiles now fix a <a href="player-two-join-crash.html">map texture crash when player two joins or rejoins</a>.</p>
   </div>
   <figure>
     <a href="the-island-split-screen.jpg">
@@ -34,6 +36,6 @@ home: true
 </section>
 <section class="evidence">
   <h2>What we tested</h2>
-  <p>The 0.2.0 test on a copy of The Island used one physical controller and a test build that joined the second player automatically. A regular session needs two XInput controllers. The cave walkthrough and full map transfer were outside this test.</p>
+  <p>On a copy of The Island, local builds of the fix completed 40 automated joins, including 34 rejoins, without a crash. Half the joins ran with HSF ×2. See the <a href="player-two-join-crash.html">test method and limits</a>. A regular session needs two XInput controllers.</p>
   <p><a href="frame-generation.html">HSF measurements</a> · <a href="{{ site.repo_url }}/blob/main/TEST-RU.md">Test report in Russian</a> · <a href="{{ site.repo_url }}/blob/main/TECHNICAL.md">Technical notes</a></p>
 </section>

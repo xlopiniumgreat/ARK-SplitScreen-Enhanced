@@ -43,7 +43,7 @@
 043	No se pudo comprobar esta carpeta.
 044	Cierra ARK. Se te pedirá que confirmes la importación.
 045	No se puede instalar el mod en este cliente del juego.
-046	Ya está disponible la versión 0.2.0. Actualiza el perfil instalado o cambia a otro.
+046	Ya está disponible la versión 0.2.1. Actualiza el perfil instalado o cambia a otro.
 047	Cambia de perfil o verifica los archivos instalados.
 048	Comprueba la ruta del juego e inténtalo de nuevo.
 049	No se pudo comprobar el juego
@@ -115,11 +115,11 @@
 115	Revisa la configuración. Debe haber una sola sección [Settings] con SeparateTransferProfiles=1.
 116	La copia de seguridad de la instalación manual no superó la verificación.
 117	Puedes importar la instalación con una copia de seguridad. Se conservarán los archivos gráficos de terceros.
-118	Puedes actualizar de la versión 0.1.0 a la 0.2.0.
+118	Puedes actualizar a la versión 0.2.1.
 119	Esta instalación ya está bajo la gestión del instalador.
 120	Se restauró la instalación manual original.
 121	Se importó SplitScreen. Los archivos gráficos existentes se conservaron intactos.
-122	Se actualizó a la versión 0.2.0.
+122	Se actualizó a la versión 0.2.1.
 123	Idioma
 124	No se pudieron revertir todos los cambios. No inicies el juego. Copia de seguridad:
 125	Copia de seguridad guardada en

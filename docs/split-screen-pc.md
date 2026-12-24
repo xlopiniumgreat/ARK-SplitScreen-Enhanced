@@ -4,7 +4,9 @@
 
 ## Which version do I need?
 
-[Download v0.2.0 for Windows x64 (ZIP)](https://github.com/xlopiniumgreat/ARK-SplitScreen-Enhanced/releases/download/v0.2.0/ARK-SplitScreen-Enhanced-0.2.0-win64.zip) and compare the ZIP's SHA-256 with [SHA256.txt on the release page](https://github.com/xlopiniumgreat/ARK-SplitScreen-Enhanced/releases/tag/v0.2.0). Extract the archive and open the `ARK-SplitScreen-Enhanced` folder. The installer is unsigned. Leave Windows protection enabled.
+[Download v0.2.1 for Windows x64 (ZIP)](https://github.com/xlopiniumgreat/ARK-SplitScreen-Enhanced/releases/download/v0.2.1/ARK-SplitScreen-Enhanced-0.2.1-win64.zip) and compare the ZIP's SHA-256 with [SHA256.txt on the release page](https://github.com/xlopiniumgreat/ARK-SplitScreen-Enhanced/releases/tag/v0.2.1). Extract the archive and open the `ARK-SplitScreen-Enhanced` folder. The installer is unsigned. Leave Windows protection enabled.
+
+Both profiles include the [fix for a crash when player two joins or rejoins](player-two-join-crash.md). To upgrade a managed v0.2.0 installation, select the existing profile and choose **Update**, then **Verify files**.
 
 Setup checks the [exact game executable](../TECHNICAL.md#target-and-boundaries) and leaves your Steam branch unchanged. [Aquatica](aquatica-support.md), the Steam public branch, Epic Games and ARK Survival Ascended are unsupported.
 

@@ -56,7 +56,11 @@ namespace ArkSetup
             Languages();
             I18n.Code="en";
             var clean=Engine.ImportedPreset(null);
-            Check(clean.Length>0,"No preset");
+            Check(Encoding.UTF8.GetString(clean).Contains("FixFogTexture=1"),"Default fog fix");
+            Check(Engine.KnownManual(Engine.Release020)=="0.2.0","Previous public release");
+            Check(Engine.KnownManual(Engine.ManualFogFix)=="20261225.1","Manual fog fix");
+            var optOut=Encoding.UTF8.GetString(Engine.ImportedPreset(Encoding.UTF8.GetBytes("[Settings]\nFixFogTexture=0\n")));
+            Check(optOut.Contains("FixFogTexture=0") && !optOut.Contains("FixFogTexture=1"),"Keep fog opt-out");
             Check(clean.SequenceEqual(Engine.ImportedPreset(clean)),"Idempotent preset");
             foreach(string nl in new[]{"\r\n","\n","\r"})
             foreach(var encoding in new Encoding[]{new UTF8Encoding(true), Encoding.Unicode, Encoding.GetEncoding(1251)})
@@ -65,6 +69,7 @@ namespace ArkSetup
                 byte[] original=encoding.GetPreamble().Concat(encoding.GetBytes(text)).ToArray();
                 var result=Engine.ImportedPreset(original);
                 var decoded=encoding.GetString(result);
+                Check(decoded.Contains(nl+"FixFogTexture=1"+nl),"Missing fog setting");
                 Check(decoded.Contains(nl+"SeparateTransferProfiles=1"+nl),"Missing profile setting");
                 Check(decoded.EndsWith(text.Substring(10),StringComparison.Ordinal),"Original values");
                 Check(!decoded.Contains("SwapGamepads=1"),"Overwritten preference");
@@ -76,7 +81,7 @@ namespace ArkSetup
             Reject("[Settings]\nX=1\nx=2");Reject("[Settings]\nX=\0");
             Check(Engine.KnownManual(Engine.Previous)=="0.1.0","Upgrade source");
             Check(Engine.KnownManual(new string('F',64))==null,"Foreign binary");
-            Check(Engine.KnownManual(Engine.Hash(Engine.Resource("xinput1_3.dll")))=="0.2.0","Current build");
+            Check(Engine.KnownManual(Engine.Hash(Engine.Resource("xinput1_3.dll")))=="0.2.1","Current build");
             string start="ArkSplitscreen loaded into ShooterGame.exe\n",join="[0] 2 local player(s)\nP1 viewport:\nP2 viewport:\n";
             Check(Engine.CameraReport(start+join).Contains("Both viewports"),"Views not detected");
             Check(!Engine.CameraReport(start+join+start).Contains("Both viewports"),"Stale views");

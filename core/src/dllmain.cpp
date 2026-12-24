@@ -2607,6 +2607,7 @@ void UpdateVerticalHud() {
 
 #include "Profiles.inc"
 #include "TransferIntro.inc"
+#include "FogTexture.inc"
 #include "ClientGuard.inc"
 void InstallFixes() {
     // The player id and player count are what every other fix builds on.
@@ -2632,6 +2633,7 @@ void InstallFixes() {
     PatchLocalCheckSites();
     TransferProfiles::Install();
     TransferIntro::Install();
+    FogTexture::Install();
     HookDrawHUD();
     PatchInventoryCheck();
     InventoryInput::Install();
@@ -2822,7 +2824,7 @@ BOOL WINAPI DllMain(HINSTANCE instance, DWORD reason, LPVOID) {
         "FixSplitscreenShadows=%d",
         exeName, reinterpret_cast<void*>(g_base), g_setSplitscreenFlag, g_rebuildHUDs, g_fixLighting, g_fixShadows);
     Log("ArkSplitscreen 1.0 local RT fix 1: independent XInput exports");
-    Log("ARK SplitScreen Enhanced 0.2.0: VerticalSplit=%d", g_verticalMode);
+    Log("ARK SplitScreen Enhanced 0.2.1: VerticalSplit=%d", g_verticalMode);
     Log("CaveLighting: per-view IBL fix=%d, daylight=%d, cave exposure=%.2f", CaveLighting::enabled,
         CaveLighting::daylight, CaveLighting::bias);
     Log("SwapGamepads=%d: P1 -> XInput %lu, P2 -> XInput %lu", g_swapGamepads, GamepadSlot(0), GamepadSlot(1));
